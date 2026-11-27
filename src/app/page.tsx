@@ -67,7 +67,7 @@ export default function Home() {
           </div>
           <div className="desktopHeroPortrait" aria-hidden="true">
             <img
-              src="/img/hero-portrait.png"
+              src="/img/hero-portrait.webp"
               alt="Aashi"
               className="desktopHeroPortraitImg"
             />

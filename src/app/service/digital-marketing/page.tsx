@@ -27,7 +27,7 @@ const instrumentSerif = Instrument_Serif({
 
 const PAGE_DATA = {
   hero: {
-    bgImage: '/images/service/digital-marketing/hero-bg.png',
+    bgImage: '/images/service/digital-marketing/hero-bg.webp',
     bgAlt: 'Hand holding a phone displaying analytics dashboard',
     heading: {
       tag: 'h1' as const,
@@ -76,13 +76,13 @@ const PAGE_DATA = {
       {
         tag: 'Random',
         bgClass: 'bg-[#2a2a2a]',
-        image: '/images/service/digital-marketing/random-dashboard.png',
+        image: '/images/service/digital-marketing/random-dashboard.webp',
         alt: 'Random marketing dashboard showing poor results',
       },
       {
         tag: 'Strategic',
         bgClass: 'bg-[#0f1623]',
-        image: '/images/service/digital-marketing/strategic-dashboard.png',
+        image: '/images/service/digital-marketing/strategic-dashboard.webp',
         alt: 'Strategic marketing dashboard showing strong growth results',
       },
     ],
@@ -133,7 +133,7 @@ const PAGE_DATA = {
       },
       {
         id: 'tile-02',
-        image: '/images/service/digital-marketing/content-creation.png',
+        image: '/images/service/digital-marketing/content-creation.webp',
         title: 'Content Creation',
         subtitle: '',
         alt: 'Phone on a tripod set up for content filming',
@@ -149,7 +149,7 @@ const PAGE_DATA = {
       },
       {
         id: 'tile-04',
-        image: '/images/service/digital-marketing/seo-online.png',
+        image: '/images/service/digital-marketing/seo-online.webp',
         title: 'SEO & Online Presence',
         subtitle: '',
         alt: 'Google search result for a local business on a phone',
@@ -157,7 +157,7 @@ const PAGE_DATA = {
       },
       {
         id: 'tile-05',
-        image: '/images/service/digital-marketing/lead-generation.png',
+        image: '/images/service/digital-marketing/lead-generation.webp',
         title: 'Lead Generation',
         subtitle: '',
         alt: 'Lead generation illustration with profile cards and connection lines',
@@ -165,7 +165,7 @@ const PAGE_DATA = {
       },
       {
         id: 'tile-06',
-        image: '/images/service/digital-marketing/performance-marketing.png',
+        image: '/images/service/digital-marketing/performance-marketing.webp',
         title: 'Performance Marketing',
         subtitle: '',
         alt: 'Staircase blocks reading Day One and One Day',
@@ -228,12 +228,12 @@ const PAGE_DATA = {
     headingAccent: 'not a guess.',
     funnels: [
       {
-        src: '/images/service/digital-marketing/funnel-without-strategy.png',
+        src: '/images/service/digital-marketing/funnel-without-strategy.webp',
         alt: 'Funnel without a strategy: Awareness 100% reach, Consideration 12% engagement, Preference 4% click-through, Purchase 0.8% conversion, Retention 15% repeat rate.',
         delay: 240,
       },
       {
-        src: '/images/service/digital-marketing/funnel-with-strategy.png',
+        src: '/images/service/digital-marketing/funnel-with-strategy.webp',
         alt: 'Funnel with a strategy: Awareness 100% reach, Consideration 28% engagement, Preference 14% click-through, Purchase 6.5% conversion, Retention 40% repeat rate.',
         delay: 360,
       },

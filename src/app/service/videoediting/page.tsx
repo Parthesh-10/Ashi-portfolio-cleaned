@@ -53,13 +53,13 @@ function LazyVideo({ src }: { src: string }) {
 
 export default function VideoEditing() {
   const videos = [
-    '/video/gl.mp4',
-    '/video/kochar.mp4',
-    '/video/nextburger.mp4',
-    '/video/aashidesignz.mp4',
-    '/video/kiswah.mp4',
+    '/videos/work/work-02.mp4',
+    '/videos/work/work-04.mp4',
+    '/videos/work/work-07.mp4',
+    '/videos/work/work-01.mp4',
+    '/videos/work/work-03.mp4',
     '/video/tex.mp4',
-    '/video/kocharintro.mp4',
+    '/videos/work/work-05.mp4',
     '/video/kocharBahubali.mp4',
   ];
 

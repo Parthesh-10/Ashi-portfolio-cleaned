@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 
 interface SlideItem {
   src: string;
@@ -8,11 +9,11 @@ interface SlideItem {
 }
 
 const SLIDES: SlideItem[] = [
-  { src: '/About%20me/1.png', alt: 'Project 1 that got out of hand' },
-  { src: '/About%20me/2.png', alt: 'Project 2 that got out of hand' },
-  { src: '/About%20me/3.png', alt: 'Project 3 that got out of hand' },
-  { src: '/About%20me/4.png', alt: 'Project 4 that got out of hand' },
-  { src: '/About%20me/5.png', alt: 'Project 5 that got out of hand' },
+  { src: '/About%20me/1.webp', alt: 'Project 1 that got out of hand' },
+  { src: '/About%20me/2.webp', alt: 'Project 2 that got out of hand' },
+  { src: '/About%20me/3.webp', alt: 'Project 3 that got out of hand' },
+  { src: '/About%20me/4.webp', alt: 'Project 4 that got out of hand' },
+  { src: '/About%20me/5.webp', alt: 'Project 5 that got out of hand' },
 ];
 
 const AUTOPLAY_INTERVAL_MS = 2500;
@@ -245,9 +246,11 @@ export default function HandCarouselSection() {
                 className={`handcarousel-slide ${slideClass}`}
                 aria-hidden={index !== currentIndex}
               >
-                <img
+                <Image
                   src={item.src}
                   alt={item.alt}
+                  fill
+                  sizes="(max-width: 768px) 92vw, 1210px"
                   className="handcarousel-image"
                   loading={index === 0 ? 'eager' : 'lazy'}
                   draggable={false}

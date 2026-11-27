@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import ContactPopupTimer from '@/components/ContactPopupTimer';
 
 export default async function Contact(props: {
@@ -14,7 +15,13 @@ export default async function Contact(props: {
       <div className="contactContainer">
         <div className="formWrapper">
           <div className="contactImg">
-            <img src="/img/contactImg.png" alt="" />
+            <Image
+              src="/img/contactImg.webp"
+              alt=""
+              width={800}
+              height={800}
+              sizes="(max-width: 768px) 90vw, 400px"
+            />
           </div>
 
           <div className="contactForm">

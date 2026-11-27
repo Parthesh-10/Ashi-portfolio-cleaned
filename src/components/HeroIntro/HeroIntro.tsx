@@ -177,7 +177,7 @@ export default function HeroIntro() {
   useEffect(() => {
     if (typeof Image !== 'undefined') {
       const img = new Image();
-      img.src = '/img/hero-portrait.png';
+      img.src = '/img/hero-portrait.webp';
       if (img.decode) {
         img.decode().catch(() => {});
       }

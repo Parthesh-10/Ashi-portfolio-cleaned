@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function SyncTrip() {
   return (
@@ -99,10 +100,14 @@ export default function SyncTrip() {
     <h3>DISCOVER</h3>
     <h1>Why a travel connection app?</h1>
   </div>
-  <img
+  <Image
     className="sectionImg"
-    src="/img/casestudy/casestudy1.png"
+    src="/img/casestudy/casestudy1.webp"
     alt="sectionImg"
+    width={1200}
+    height={800}
+    sizes="(max-width: 768px) 95vw, 600px"
+    style={{ height: 'auto' }}
   />
   <div className="sectionPara">
     <h1>Based on existing research on modern travel behavior:</h1>
@@ -434,10 +439,14 @@ export default function SyncTrip() {
     </ul>
 
     <div className="sectionImgContainer">
-      <img
-        src="/img/casestudy/casestudy2.png"
+      <Image
+        src="/img/casestudy/casestudy2.webp"
         alt="sectionImg"
         className="sectionImg"
+        width={1200}
+        height={800}
+        sizes="(max-width: 768px) 95vw, 600px"
+        style={{ height: 'auto' }}
       />
     </div>
     <div className="sectionIconHeading">
@@ -490,10 +499,14 @@ export default function SyncTrip() {
       plan instead of just reacting to it.
     </h3>
     <div className="sectionImgContainer">
-      <img
-        src="/img/casestudy/casestudy3.png"
+      <Image
+        src="/img/casestudy/casestudy3.webp"
         alt="sectionImg"
         className="sectionImg"
+        width={1200}
+        height={800}
+        sizes="(max-width: 768px) 95vw, 600px"
+        style={{ height: 'auto' }}
       />
     </div>
     <h2 className="bold">Research for the method – Competitive review</h2>
@@ -546,10 +559,14 @@ export default function SyncTrip() {
       </li>
     </ul>
     <div className="sectionImgContainer">
-      <img
-        src="/img/casestudy/casestudy3.png"
+      <Image
+        src="/img/casestudy/casestudy3.webp"
         alt="sectionImg"
         className="sectionImg"
+        width={1200}
+        height={800}
+        sizes="(max-width: 768px) 95vw, 600px"
+        style={{ height: 'auto' }}
       />
     </div>
     <h3 className="bold">Tools Checked</h3>
@@ -600,10 +617,14 @@ export default function SyncTrip() {
     </li>
   </ul>
   <div className="sectionImgContainer">
-    <img
-      src="/img/casestudy/casestudy5.png"
+    <Image
+      src="/img/casestudy/casestudy5.webp"
       alt="sectionImg"
       className="sectionImg"
+      width={1024}
+      height={1024}
+      sizes="(max-width: 768px) 95vw, 600px"
+      style={{ height: 'auto' }}
     />
   </div>
   <h2 className="bold">Brainstorming solution ideas</h2>
@@ -748,10 +769,14 @@ export default function SyncTrip() {
       generates a shared planning board with built-in voting
     </h3>
     <div className="sectionImgContainer">
-      <img
-        src="/img/casestudy/casestudy6.png"
+      <Image
+        src="/img/casestudy/casestudy6.webp"
         alt="sectionImg"
         className="sectionImg"
+        width={1024}
+        height={1024}
+        sizes="(max-width: 768px) 95vw, 600px"
+        style={{ height: 'auto' }}
       />
     </div>
 
@@ -785,10 +810,14 @@ export default function SyncTrip() {
 
 <h1 className="casestudySectionTitle">Finding design patterns for every element</h1>
 
-<img
+<Image
   className="userInterviewImg"
-  src="/img/casestudy/52c938b246751e9b0184802b354c6fa967c68224.png"
+  src="/img/casestudy/52c938b246751e9b0184802b354c6fa967c68224.webp"
   alt="userInterviewImg"
+  width={1200}
+  height={534}
+  sizes="(max-width: 768px) 95vw, 90vw"
+  style={{ height: 'auto' }}
 />
 
 <div className="sectionPara container">
@@ -813,10 +842,14 @@ export default function SyncTrip() {
     strong and consistent as the design evolved.
   </h3>
 </div>
-<img
+<Image
   className="userInterviewImg"
-  src="/img/casestudy/73d6613465ed8ada16b9f38047f3561151454855.png"
+  src="/img/casestudy/73d6613465ed8ada16b9f38047f3561151454855.webp"
   alt="userInterviewImg"
+  width={1200}
+  height={1193}
+  sizes="(max-width: 768px) 95vw, 90vw"
+  style={{ height: 'auto' }}
 />
 
 <div className="sectionPara container">
@@ -890,7 +923,15 @@ export default function SyncTrip() {
     selected, reducing confusion about what is included in the trip.
   </h3>
   <div className="sectionImgContainer">
-    <img src="/img/casestudy/phone.png" alt="sectionImg" className="sectionImg" />
+    <Image
+      src="/img/casestudy/phone.webp"
+      alt="sectionImg"
+      className="sectionImg"
+      width={1024}
+      height={1536}
+      sizes="(max-width: 768px) 95vw, 600px"
+      style={{ height: 'auto' }}
+    />
   </div>
   <h3 className="bold">Priority revisions</h3>
   <h3>
@@ -933,10 +974,14 @@ export default function SyncTrip() {
       organise trips, and plan confidently as a group.
     </h3>
     <div className="sectionImgContainer">
-      <img
-        src="/img/casestudy/phone2.png"
+      <Image
+        src="/img/casestudy/phone2.webp"
         alt="sectionImg"
         className="sectionImg"
+        width={1024}
+        height={1024}
+        sizes="(max-width: 768px) 95vw, 600px"
+        style={{ height: 'auto' }}
       />
     </div>
   </div>
@@ -969,7 +1014,15 @@ export default function SyncTrip() {
     </div>
   </div>
   <div>
-    <img src="/img/casestudy/happy.png" alt="happy" className="happyPng" />
+    <Image
+      src="/img/casestudy/happy.webp"
+      alt="happy"
+      className="happyPng"
+      width={600}
+      height={600}
+      sizes="(max-width: 768px) 80vw, 300px"
+      style={{ height: 'auto' }}
+    />
   </div>
 </div>
 <div className="nextProject container">

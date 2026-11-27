@@ -718,7 +718,7 @@
   .container4 {
     display: flex;
     justify-content: center;
-    background-image: url("/img/banner.png");
+    background-image: url("/img/banner.webp");
     border-radius: 20px;
     background-repeat: no-repeat;
     background-size: cover;
@@ -2082,7 +2082,7 @@
       width: 82%;
       max-width: 310px;
       aspect-ratio: 1356 / 1494;
-      background-image: url("/img/homeprofile.png");
+      background-image: url("/img/homeprofile.webp");
       background-size: cover;
       background-position: top center;
       background-repeat: no-repeat;

@@ -57,7 +57,7 @@ export const FOLDER_CATEGORIES: FolderCategory[] = [
         link: '/service/branding',
       },
       {
-        src: '/folder-content/branding/card-right.png',
+        src: '/folder-content/branding/card-right.webp',
         alt: 'Branding & Strategy - Brand Guidelines',
         link: '/service/branding',
         hasBadge: true,

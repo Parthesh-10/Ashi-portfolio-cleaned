@@ -1,16 +1,18 @@
+import Image from 'next/image';
+
 export default function EmployeeSection() {
   return (
     <section className="employee-section container">
       <h2 className="employee-heading">Employee of the Era</h2>
       <div className="employee-content">
         <div className="employee-image-wrapper">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/img/miss-kitanu.png"
+          <Image
+            src="/img/miss-kitanu.webp"
             alt="Miss. Kitanu, the office cat, napping on a cushion"
             className="employee-image"
             width={1024}
             height={575}
+            sizes="(max-width: 768px) 95vw, 55vw"
             loading="lazy"
           />
         </div>

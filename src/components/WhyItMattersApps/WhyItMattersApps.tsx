@@ -67,7 +67,7 @@ export default function WhyItMattersApps() {
 
         <div className="wim-image-wrap">
           <Image
-            src="/images/why-it-matters-phones.png"
+            src="/images/why-it-matters-phones.webp"
             alt="Side-by-side comparison of a plain wireframe app screen and the polished final app design."
             width={1024}
             height={1014}

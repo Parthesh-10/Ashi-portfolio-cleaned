@@ -7,7 +7,7 @@ export default function GraphicDesignHero() {
   return (
     <ServiceHero
       id="hero"
-      bgImage="/hero/glowcard-tablet.png"
+      bgImage="/hero/glowcard-tablet.webp"
       bgAlt="Graphic design creative experiences background"
       bgQuality={85}
       headingTag="h1"

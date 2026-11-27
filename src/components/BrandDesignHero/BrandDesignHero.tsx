@@ -758,7 +758,7 @@ export default function BrandDesignHero({
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 aria-hidden="true"
               >
                 <source src="/videos/comp.mp4" type="video/mp4" />

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
+import type { CSSPropertiesWithVars } from '@/types/css';
 
 interface SlideItem {
   src: string;
@@ -16,8 +17,18 @@ const SLIDES: SlideItem[] = [
   { src: '/About%20me/5.webp', alt: 'Project 5 that got out of hand' },
 ];
 
+const PILE_TRANSFORMS = [
+  { rotate: -4.2, x: -12, y: 12 },
+  { rotate: 3.6, x: 14, y: 16 },
+  { rotate: -2.8, x: -9, y: 18 },
+  { rotate: 4.8, x: 11, y: 14 },
+  { rotate: -3.5, x: 15, y: 11 },
+] as const;
+
+const PILE_SCALES = [1, 0.97, 0.94, 0.91] as const;
+
 const AUTOPLAY_INTERVAL_MS = 2500;
-const TRANSITION_DURATION_MS = 750;
+const TRANSITION_DURATION_MS = 500;
 
 interface AnimatingState {
   from: number;
@@ -182,34 +193,19 @@ export default function HandCarouselSection() {
     pointerStartYRef.current = null;
   };
 
-  const getSlideClass = (idx: number): string => {
-    if (!animatingState) {
-      if (idx === currentIndex) return 'handcarousel-slide-active';
-      if (idx === (currentIndex + 1) % SLIDES.length) return 'handcarousel-slide-peek';
-      return 'handcarousel-slide-hidden';
-    }
-
-    const { from, to, direction } = animatingState;
-
-    if (direction === 'next') {
-      if (idx === from) return 'handcarousel-slide-exit-up';
-      if (idx === to) return 'handcarousel-slide-promote';
-      if (idx === (to + 1) % SLIDES.length) return 'handcarousel-slide-emerge';
-      return 'handcarousel-slide-hidden';
-    }
-
-    if (direction === 'prev') {
-      if (idx === to) return 'handcarousel-slide-enter-down';
-      if (idx === from) return 'handcarousel-slide-demote';
-      if (idx === (from + 1) % SLIDES.length) return 'handcarousel-slide-drop-out';
-      return 'handcarousel-slide-hidden';
-    }
-
-    return 'handcarousel-slide-hidden';
-  };
+  const goToSlide = useCallback(
+    (targetIdx: number) => {
+      if (targetIdx === currentIndex) return;
+      resetTimer();
+      setAnimatingState(null);
+      isTransitioningRef.current = false;
+      setCurrentIndex(targetIdx);
+    },
+    [currentIndex, resetTimer]
+  );
 
   return (
-    <section className="handcarousel-section container">
+    <section className="handcarousel-section container overflow-x-clip">
       <div className="handcarousel-header">
         <h2 className="handcarousel-heading">What got out of my hand?</h2>
         <p className="handcarousel-paragraph">
@@ -217,48 +213,106 @@ export default function HandCarouselSection() {
         </p>
       </div>
 
-      <div
-        ref={containerRef}
-        className="handcarousel-container"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Projects that got out of hand"
-        tabIndex={0}
-        onKeyDown={handleKeyDown}
-        onPointerEnter={() => setIsHovered(true)}
-        onPointerLeave={() => setIsHovered(false)}
-        onFocus={() => setIsFocused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) {
-            setIsFocused(false);
-          }
-        }}
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
-      >
-        <div className="handcarousel-track">
-          {SLIDES.map((item, index) => {
-            const slideClass = getSlideClass(index);
-            return (
-              <div
-                key={index}
-                className={`handcarousel-slide ${slideClass}`}
-                aria-hidden={index !== currentIndex}
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 92vw, 1210px"
-                  className="handcarousel-image"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  draggable={false}
-                />
-              </div>
-            );
-          })}
+      <div className="px-4 py-6 md:px-6 md:py-8">
+        <div
+          ref={containerRef}
+          className="handcarousel-container mx-auto"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Projects that got out of hand"
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          onPointerEnter={() => setIsHovered(true)}
+          onPointerLeave={() => setIsHovered(false)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setIsFocused(false);
+            }
+          }}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+        >
+          <div className="handcarousel-track">
+            {SLIDES.map((item, index) => {
+              const offset = (index - currentIndex + SLIDES.length) % SLIDES.length;
+              const isFront = offset === 0;
+              const isInPile = offset >= 1 && offset <= 3;
+              const pile = PILE_TRANSFORMS[index % PILE_TRANSFORMS.length];
+              const scale = isFront ? 1 : isInPile ? PILE_SCALES[offset] : 0.91;
+
+              const slideStyle: CSSPropertiesWithVars = isFront
+                ? {
+                    zIndex: 40,
+                    transform: 'rotate(0deg) translate3d(0, 0, 0) scale(1)',
+                  }
+                : isInPile
+                  ? {
+                      zIndex: 40 - offset * 5,
+                      '--pile-rot': `${pile.rotate}deg`,
+                      '--pile-x': `${pile.x}px`,
+                      '--pile-y': `${pile.y}px`,
+                      '--pile-scale': String(scale),
+                    }
+                  : {
+                      zIndex: 1,
+                      '--pile-rot': `${pile.rotate}deg`,
+                      '--pile-x': `${pile.x}px`,
+                      '--pile-y': `${pile.y}px`,
+                      '--pile-scale': String(scale),
+                    };
+
+              return (
+                <div
+                  key={item.src}
+                  style={slideStyle}
+                  className={`handcarousel-slide transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isFront
+                      ? 'opacity-100 brightness-100 pointer-events-auto'
+                      : isInPile
+                        ? 'handcarousel-pile-behind opacity-100 brightness-95 pointer-events-none'
+                        : 'handcarousel-pile-behind opacity-0 pointer-events-none'
+                  }`}
+                  aria-hidden={!isFront}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 92vw, 1210px"
+                    className="handcarousel-image"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    draggable={false}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
+      </div>
+
+      <div
+        className="mt-2 flex items-center justify-center gap-2.5"
+        role="tablist"
+        aria-label="Carousel pagination"
+      >
+        {SLIDES.map((slide, index) => {
+          const isActive = index === currentIndex;
+          return (
+            <button
+              key={slide.src}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Go to slide ${index + 1}`}
+              onClick={() => goToSlide(index)}
+              className={`h-2.5 rounded-full border-0 p-0 cursor-pointer transition-all duration-300 motion-reduce:transition-none ${
+                isActive ? 'w-7 bg-[#A98BE6]' : 'w-2.5 bg-[#D4C4F5] hover:bg-[#BDA4EE]'
+              }`}
+            />
+          );
+        })}
       </div>
     </section>
   );

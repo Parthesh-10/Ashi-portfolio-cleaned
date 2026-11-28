@@ -13,7 +13,7 @@ export default function About() {
     <div className="aboutImg">
       <ProfileFrame />
     </div>
-    <div className="aboutText">
+    <div className="aboutText lg:pl-[30px] box-border">
       <h1 className="about-hero-headline text-balance max-w-full">
         <span className="about-hero-line text-balance">
           Hi! I&apos;m{' '}
@@ -91,7 +91,7 @@ export default function About() {
         </span>
       </h1>
       <Link href="/contact">
-        <button className="contact clickable">
+        <button className="contact clickable relative -top-[2px]">
           <h5>Hire Me</h5>
           <div className="arrowDiv">
             <img src="/img/icon/arrowWhite.svg" alt="" className="arrow" />

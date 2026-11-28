@@ -306,12 +306,6 @@ export default function EditsShowcase({
                           ariaLabel={`${card.brand} ${card.type} video`}
                         />
                       ) : null}
-
-                      <div className="ow-card-pill" aria-hidden="true">
-                        <span>
-                          {card.brand} · {card.views} views
-                        </span>
-                      </div>
                     </div>
                   );
                 })}

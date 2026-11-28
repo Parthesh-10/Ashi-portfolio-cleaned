@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <div className="footer">
+    <div id="site-footer" className="footer">
       <div className="footerMain">
         <h1>Lets Connect</h1>
         <Link href="/contact">

@@ -30,7 +30,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
         height="22"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -51,7 +51,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
         height="22"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -72,7 +72,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
         height="22"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -80,7 +80,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
       >
         <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
         <path d="M16 3H4a2 2 0 0 0-2 2v2h18V5a2 2 0 0 0-2-2z" />
-        <circle cx="16.5" cy="14" r="1.5" fill="#FFFFFF" />
+        <circle cx="16.5" cy="14" r="1.5" fill="currentColor" />
       </svg>
     ),
   },
@@ -94,7 +94,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
         height="22"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -115,7 +115,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
         height="22"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -137,7 +137,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
         height="22"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -168,32 +168,31 @@ export default function DigitalExperienceApps() {
           as="h2"
           segments={[
             {
-              text: 'A BETTER DIGITAL EXPERIENCE.',
+              text: 'A better digital experience.',
               fontClass: 'bde-line-1',
-              colorClass: 'text-[#B388EB]',
+              colorClass: 'text-[#313944]',
               hoverClass: 'ah-hover-purple',
               breakAfter: true,
             },
             {
-              text: 'A STRONGER BUSINESS.',
+              text: 'A stronger business.',
               fontClass: 'bde-line-2',
               colorClass: '',
               hoverClass: 'ah-hover-slate',
             },
           ]}
           threshold={0.35}
-          className="bde-h2"
+          className="bde-h2 !normal-case"
         />
 
-        <div className="bde-card">
-          <div className="bde-card-outline" aria-hidden="true" />
+        <div className="bde-card !bg-[#F1E6FF] border-2 border-solid border-[#B388EB] rounded-[12px] md:rounded-[16px] overflow-hidden box-border">
           <div className="bde-card-content">
             <ul className="bde-grid">
               {BENEFITS_DATA.map((benefit) => (
                 <li key={benefit.id} className="bde-item">
-                  <div className="bde-icon-wrap">{benefit.icon}</div>
-                  <h3 className="bde-item-title">{benefit.title}</h3>
-                  <p className="bde-item-desc">{benefit.description}</p>
+                  <div className="bde-icon-wrap text-[#313944]">{benefit.icon}</div>
+                  <h3 className="bde-item-title !text-[#313944]">{benefit.title}</h3>
+                  <p className="bde-item-desc !text-[#313944]/80">{benefit.description}</p>
                 </li>
               ))}
             </ul>

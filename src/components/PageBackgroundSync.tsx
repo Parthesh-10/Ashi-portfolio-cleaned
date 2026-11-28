@@ -12,7 +12,12 @@ export default function PageBackgroundSync() {
     if (pathname === '/about' || pathname.startsWith('/about/')) {
       document.body.style.backgroundColor = '#F3EDFC';
       document.documentElement.style.backgroundColor = '#F3EDFC';
-    } else if (pathname === '/service' || pathname.startsWith('/service/')) {
+    } else if (
+      pathname === '/service' ||
+      pathname.startsWith('/service/') ||
+      pathname === '/services' ||
+      pathname.startsWith('/services/')
+    ) {
       document.body.style.backgroundColor = '#F7F3FD';
       document.documentElement.style.backgroundColor = '#F7F3FD';
     } else {

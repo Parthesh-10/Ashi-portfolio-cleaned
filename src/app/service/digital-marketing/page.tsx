@@ -7,9 +7,10 @@ import ServiceHero from '@/components/ServiceHero/ServiceHero';
 import IncludedGallery from '@/components/IncludedGallery/IncludedGallery';
 import ServiceIntro from '@/components/ServiceIntro/ServiceIntro';
 import ClientFeedbackApps, {
-  type ClientFeedbackItem,
+  TESTIMONIALS_DATA,
 } from '@/components/ClientFeedbackApps/ClientFeedbackApps';
 import Reveal from '@/components/Reveal';
+import FunnelParallaxStage from '@/components/FunnelParallaxStage';
 import type { CSSPropertiesWithVars } from '@/types/css';
 
 export const metadata: Metadata = {
@@ -240,52 +241,7 @@ const PAGE_DATA = {
     ],
   },
 
-  testimonials: [
-    {
-      id: 'dm-feedback-1',
-      quote:
-        'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-      name: 'Richa Bajaj',
-      role: 'Content Strategist at Edurev',
-      avatar: '/images/testimonials/richa-bajaj.jpg',
-      rating: 5,
-      tilt: 0,
-      offsetY: 0,
-    },
-    {
-      id: 'dm-feedback-2',
-      quote:
-        'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-      name: 'Richa Bajaj',
-      role: 'Content Strategist at Edurev',
-      avatar: '/images/testimonials/richa-bajaj.jpg',
-      rating: 5,
-      tilt: 0,
-      offsetY: 0,
-    },
-    {
-      id: 'dm-feedback-3',
-      quote:
-        'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-      name: 'Richa Bajaj',
-      role: 'Content Strategist at Edurev',
-      avatar: '/images/testimonials/richa-bajaj.jpg',
-      rating: 5,
-      tilt: 0,
-      offsetY: 0,
-    },
-    {
-      id: 'dm-feedback-4',
-      quote:
-        'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-      name: 'Richa Bajaj',
-      role: 'Content Strategist at Edurev',
-      avatar: '/images/testimonials/richa-bajaj.jpg',
-      rating: 5,
-      tilt: 0,
-      offsetY: 0,
-    },
-  ] satisfies ClientFeedbackItem[],
+  testimonials: TESTIMONIALS_DATA,
 };
 
 export default function DigitalMarketingPage() {
@@ -326,7 +282,7 @@ export default function DigitalMarketingPage() {
               segments={[
                 {
                   text: PAGE_DATA.whyItMatters.headingLine1,
-                  fontClass: '',
+                  fontClass: '!font-bold',
                   colorClass: '',
                   hoverClass: 'ah-hover-purple',
                   breakAfter: true,
@@ -345,12 +301,14 @@ export default function DigitalMarketingPage() {
 
           {/* Sub-text */}
           <Reveal delay={240}>
-            <p className="edits-why-sub">{PAGE_DATA.whyItMatters.subtext}</p>
+            <p className="text-center text-[clamp(0.95rem,1.25vw,1.25rem)] text-[#4B5563] leading-relaxed mx-auto lg:whitespace-nowrap mt-0 mb-8 lg:mb-12">
+              {PAGE_DATA.whyItMatters.subtext}
+            </p>
           </Reveal>
 
           {/* Comparison cards */}
           <Reveal delay={320}>
-            <div className="edits-cards-grid dm-cards-grid">
+            <div className="edits-cards-grid dm-cards-grid relative">
               {PAGE_DATA.whyItMatters.cards.map((card, idx) => (
                 <div
                   key={idx}
@@ -374,7 +332,10 @@ export default function DigitalMarketingPage() {
               ))}
 
               {/* VS badge */}
-              <div className="edits-vs-badge" aria-hidden="true">
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-[#313944] text-xs md:text-sm font-bold tracking-wider flex items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.16)] border border-[#E5E7EB] pointer-events-none select-none"
+                aria-hidden="true"
+              >
                 VS
               </div>
             </div>
@@ -418,42 +379,53 @@ export default function DigitalMarketingPage() {
 
       {/* SECTION E: THE DIFFERENCE */}
       <section
-        className="w-full bg-white py-10 md:py-16 box-border overflow-hidden"
+        className="w-full bg-white box-border"
         aria-label="The Difference"
         id="the-difference"
       >
-        <div className="edits-page-container box-border">
-          <Reveal delay={0}>
-            <p className="edits-section-eyebrow text-left">
-              {PAGE_DATA.difference.eyebrow}
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <h2 className="text-[clamp(2.5rem,6.2vw,6rem)] leading-[1.02] tracking-[-0.035em] font-bold text-[#313944] text-left m-0 lg:whitespace-nowrap">
-              {PAGE_DATA.difference.headingPlain}{' '}
-              <span className="text-[#AE88E8] font-bold not-italic">
-                {PAGE_DATA.difference.headingAccent}
-              </span>
-            </h2>
-          </Reveal>
-
-          <div className="mx-auto mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-2 gap-0 w-full lg:w-[75.7%] max-w-[1454px]">
-            {PAGE_DATA.difference.funnels.map((funnel) => (
-              <Reveal key={funnel.src} delay={funnel.delay}>
-                <div className="aspect-square relative w-full max-w-[420px] md:max-w-none mx-auto">
-                  <Image
-                    src={funnel.src}
-                    alt={funnel.alt}
-                    fill
-                    sizes="(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 90vw"
-                    quality={85}
-                    className="object-contain"
-                  />
-                </div>
+        <FunnelParallaxStage
+          header={
+            <>
+              <Reveal delay={0}>
+                <p className="edits-section-eyebrow text-center">
+                  {PAGE_DATA.difference.eyebrow}
+                </p>
               </Reveal>
-            ))}
-          </div>
-        </div>
+              <Reveal delay={120}>
+                <h2 className="text-[clamp(2.5rem,6.2vw,6rem)] leading-[1.02] tracking-[-0.035em] font-normal text-[#313944] text-center text-balance m-0">
+                  {PAGE_DATA.difference.headingPlain}{' '}
+                  <span className="text-[#AE88E8] font-normal not-italic">
+                    {PAGE_DATA.difference.headingAccent}
+                  </span>
+                </h2>
+              </Reveal>
+            </>
+          }
+          yellowFunnel={
+            <div className="aspect-square relative w-full max-w-[420px] md:max-w-none mx-auto">
+              <Image
+                src={PAGE_DATA.difference.funnels[0].src}
+                alt={PAGE_DATA.difference.funnels[0].alt}
+                fill
+                sizes="(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 90vw"
+                quality={85}
+                className="object-contain"
+              />
+            </div>
+          }
+          purpleFunnel={
+            <div className="aspect-square relative w-full max-w-[420px] md:max-w-none mx-auto">
+              <Image
+                src={PAGE_DATA.difference.funnels[1].src}
+                alt={PAGE_DATA.difference.funnels[1].alt}
+                fill
+                sizes="(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 90vw"
+                quality={85}
+                className="object-contain"
+              />
+            </div>
+          }
+        />
       </section>
 
       {/* SECTION F: CLIENT FEEDBACK */}

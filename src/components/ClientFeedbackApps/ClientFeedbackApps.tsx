@@ -1,7 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Autoplay, Keyboard } from 'swiper/modules';
+import type { Swiper as SwiperInstance } from 'swiper';
+import 'swiper/css';
+import 'swiper/css/navigation';
 import Reveal from '@/components/Reveal';
+import { HOME_TESTIMONIALS } from '@/components/Slider';
 
 export interface ClientFeedbackItem {
   id: string;
@@ -14,52 +20,16 @@ export interface ClientFeedbackItem {
   offsetY: number;
 }
 
-export const TESTIMONIALS_DATA: ClientFeedbackItem[] = [
-  {
-    id: 'feedback-1',
-    quote:
-      'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-    name: 'Richa Bajaj',
-    role: 'Content Strategist at Edurev',
-    avatar: '/images/testimonials/richa-bajaj.jpg',
-    rating: 5,
-    tilt: -1.5,
-    offsetY: 0,
-  },
-  {
-    id: 'feedback-2',
-    quote:
-      'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-    name: 'Richa Bajaj',
-    role: 'Content Strategist at Edurev',
-    avatar: '/images/testimonials/richa-bajaj.jpg',
-    rating: 5,
-    tilt: 1.0,
-    offsetY: 4,
-  },
-  {
-    id: 'feedback-3',
-    quote:
-      'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-    name: 'Richa Bajaj',
-    role: 'Content Strategist at Edurev',
-    avatar: '/images/testimonials/richa-bajaj.jpg',
-    rating: 5,
-    tilt: -1.0,
-    offsetY: 1,
-  },
-  {
-    id: 'feedback-4',
-    quote:
-      'Working with Michael was a game-changer for our product. His ability to merge strategy with stunning visuals made our platform not only beautiful but incredibly user-friendly.',
-    name: 'Richa Bajaj',
-    role: 'Content Strategist at Edurev',
-    avatar: '/images/testimonials/richa-bajaj.jpg',
-    rating: 5,
-    tilt: 1.5,
-    offsetY: 3,
-  },
-];
+export const TESTIMONIALS_DATA: ClientFeedbackItem[] = HOME_TESTIMONIALS.map((item, index) => ({
+  id: `feedback-${index + 1}`,
+  quote: item.text,
+  name: item.name,
+  role: item.role,
+  avatar: '',
+  rating: 5,
+  tilt: 0,
+  offsetY: 0,
+}));
 
 export interface ClientFeedbackAppsProps {
   showEyebrow?: boolean;
@@ -78,7 +48,26 @@ export default function ClientFeedbackApps({
   items = TESTIMONIALS_DATA,
   children,
 }: ClientFeedbackAppsProps) {
-  const visibleItems = items.slice(0, 3);
+  const rawId = useId();
+  const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
+  const prevClass = `cfa-prev-${safeId}`;
+  const nextClass = `cfa-next-${safeId}`;
+  const swiperRef = useRef<SwiperInstance | null>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const rafId = window.requestAnimationFrame(() => setPrefersReducedMotion(mq.matches));
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      mq.removeEventListener('change', onChange);
+    };
+  }, []);
+
+  const canLoop = items.length >= 4;
 
   const content = (
     <div className="w-full box-border">
@@ -97,44 +86,118 @@ export default function ClientFeedbackApps({
         </div>
       </Reveal>
 
-      <ul
-        className="list-none p-0 m-0 mt-10 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-center w-full box-border"
-        aria-label="Client testimonials list"
-      >
-        {visibleItems.map((t, idx) => {
-          const isCenter = idx === 1;
-          return (
-            <Reveal
-              key={t.id}
-              as="li"
-              delay={idx * 120}
-              className={`min-w-0 flex flex-col justify-between rounded-[10px] p-8 text-white box-border ${
-                isCenter
-                  ? 'bg-[#222435] min-h-[300px] md:min-h-[336px] md:scale-[1.06] z-10'
-                  : 'bg-[#2d3047] min-h-[300px]'
-              }`}
-            >
-              <div className="w-8 h-8 mb-4 shrink-0" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/quotes.svg" alt="" className="w-full h-full object-contain" />
-              </div>
+      <Reveal delay={120}>
+        <div
+          className="relative mt-10 md:mt-16 w-full overflow-x-clip box-border group"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client testimonials"
+          onFocus={() => swiperRef.current?.autoplay?.stop()}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget) && !prefersReducedMotion) {
+              swiperRef.current?.autoplay?.start();
+            }
+          }}
+        >
+          <Swiper
+            onSwiper={(instance) => {
+              swiperRef.current = instance;
+            }}
+            modules={[Navigation, Autoplay, Keyboard]}
+            slidesPerView={3}
+            centeredSlides={true}
+            centeredSlidesBounds={true}
+            direction="horizontal"
+            loop={canLoop}
+            speed={prefersReducedMotion ? 0 : 450}
+            keyboard={{ enabled: true, onlyInViewport: true }}
+            autoplay={
+              prefersReducedMotion
+                ? false
+                : {
+                    delay: 2000,
+                    pauseOnMouseEnter: true,
+                    disableOnInteraction: false,
+                  }
+            }
+            navigation={{
+              prevEl: `.${prevClass}`,
+              nextEl: `.${nextClass}`,
+            }}
+            breakpoints={{
+              0: {
+                slidesPerView: 1.15,
+                spaceBetween: 12,
+              },
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 16,
+              },
+              1024: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+              },
+            }}
+            className="w-full py-4"
+          >
+            {items.map((t) => (
+              <SwiperSlide key={t.id} className="h-auto flex py-3">
+                <figure className="m-0 w-full min-h-[300px] flex flex-col justify-between rounded-[10px] p-8 text-white box-border bg-[#2d3047] transition-[transform,opacity,background-color] duration-300 ease-out motion-reduce:transition-none [.swiper-slide-active_&]:bg-[#222435] [.swiper-slide-active_&]:md:scale-[1.06] [.swiper-slide-active_&]:z-10">
+                  <div className="w-8 h-8 mb-4 shrink-0" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/img/quotes.svg" alt="" className="w-full h-full object-contain" />
+                  </div>
 
-              <blockquote className="m-0 p-0 text-white text-[15px] md:text-[16px] font-normal leading-relaxed text-left">
-                {t.quote}
-              </blockquote>
+                  <blockquote className="m-0 p-0 text-white text-[15px] md:text-[16px] font-normal leading-relaxed text-left">
+                    {t.quote}
+                  </blockquote>
 
-              <div className="flex flex-col text-left mt-6">
-                <cite className="not-italic text-white text-[17px] md:text-[18px] font-semibold leading-snug">
-                  {t.name}
-                </cite>
-                <span className="text-white/80 text-[13px] md:text-[14px] font-normal leading-snug mt-0.5">
-                  {t.role}
-                </span>
-              </div>
-            </Reveal>
-          );
-        })}
-      </ul>
+                  <figcaption className="flex flex-col text-left mt-6">
+                    <cite className="not-italic text-white text-[17px] md:text-[18px] font-semibold leading-snug">
+                      {t.name}
+                    </cite>
+                    <span className="text-white/80 text-[13px] md:text-[14px] font-normal leading-snug mt-0.5">
+                      {t.role}
+                    </span>
+                  </figcaption>
+                </figure>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          <button
+            type="button"
+            aria-label="Previous testimonial"
+            className={`${prevClass} absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/80 text-white border-0 flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#ad89e8] focus-visible:outline-offset-2 transition-opacity duration-200 motion-reduce:transition-none`}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10 3L5 8L10 13"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next testimonial"
+            className={`${nextClass} absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/80 text-white border-0 flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#ad89e8] focus-visible:outline-offset-2 transition-opacity duration-200 motion-reduce:transition-none`}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M6 3L11 8L6 13"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </Reveal>
 
       {children}
     </div>

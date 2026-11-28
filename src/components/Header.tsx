@@ -11,6 +11,9 @@ interface ServiceItem {
   href: string;
 }
 
+const NAV_LINK_CLASS =
+  'navbar-link clickable text-[15px] leading-[1.5] tracking-normal [font-family:var(--font-outfit),Outfit,sans-serif]';
+
 const SERVICE_ITEMS: ServiceItem[] = [
   {
     title: 'Design & edit',
@@ -223,7 +226,7 @@ export default function Header() {
               <li>
                 <Link
                   href="/"
-                  className={`navbar-link clickable ${pathname === '/' ? 'active' : ''}`}
+                  className={`${NAV_LINK_CLASS} ${pathname === '/' ? 'active' : ''}`}
                 >
                   Home
                 </Link>
@@ -232,7 +235,7 @@ export default function Header() {
               <li>
                 <Link
                   href="/about"
-                  className={`navbar-link clickable ${
+                  className={`${NAV_LINK_CLASS} ${
                     pathname === '/about' || pathname.startsWith('/about/') ? 'active' : ''
                   }`}
                 >
@@ -250,7 +253,7 @@ export default function Header() {
                 <button
                   type="button"
                   ref={triggerBtnRef}
-                  className={`navbar-link navbar-dropdown-trigger clickable ${
+                  className={`${NAV_LINK_CLASS} navbar-dropdown-trigger ${
                     isServicesActive ? 'active' : ''
                   } ${servicesOpen ? 'dropdown-open' : ''}`}
                   aria-haspopup="true"
@@ -269,7 +272,7 @@ export default function Header() {
                     <path
                       d="M1 1L5 5L9 1"
                       stroke="currentColor"
-                      strokeWidth="1.5"
+                      strokeWidth="1.75"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />

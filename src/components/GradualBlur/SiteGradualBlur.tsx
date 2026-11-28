@@ -21,6 +21,7 @@ export default function SiteGradualBlur() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
     const isIntroActive = () =>
@@ -63,13 +64,37 @@ export default function SiteGradualBlur() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mounted) return;
+
+    const footer = document.getElementById('site-footer');
+    if (!footer) return;
+
+    const bottomMargin = window.matchMedia('(max-width: 767px)').matches ? -64 : -96;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setFooterVisible(entry.isIntersecting);
+        }
+      },
+      {
+        rootMargin: `0px 0px ${bottomMargin}px 0px`,
+        threshold: 0,
+      }
+    );
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [mounted]);
+
   if (!mounted) return null;
 
   return (
     <div
       className="site-gradual-blur-wrapper"
       style={{
-        opacity: visible ? 1 : 0,
+        opacity: visible && !footerVisible ? 1 : 0,
       }}
       aria-hidden="true"
     >

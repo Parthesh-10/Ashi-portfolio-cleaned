@@ -3,6 +3,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import type { CSSPropertiesWithVars } from '@/types/css';
 
+export const ABOUT_PHOTO_SCALE = 1.1;
+
 export interface CursorBadge {
   id: string;
   text: string;
@@ -19,8 +21,8 @@ export interface CursorBadge {
 export const CURSOR_BADGES: CursorBadge[] = [
   {
     id: 'badge-1',
-    text: 'Photographer',
-    color: '#503D6A',
+    text: 'Chef',
+    color: '#F5D547',
     arrowPosition: 'right',
     left: '8.9%',
     top: '19.7%',
@@ -32,7 +34,7 @@ export const CURSOR_BADGES: CursorBadge[] = [
   {
     id: 'badge-2',
     text: 'Brand Designer',
-    color: '#83C9D3',
+    color: '#7CC4CC',
     arrowPosition: 'left',
     left: '71.5%',
     top: '21.4%',
@@ -44,7 +46,7 @@ export const CURSOR_BADGES: CursorBadge[] = [
   {
     id: 'badge-3',
     text: 'Entrepreneur',
-    color: '#B32805',
+    color: '#E0509E',
     arrowPosition: 'right',
     left: '11.3%',
     top: '39.4%',
@@ -56,7 +58,7 @@ export const CURSOR_BADGES: CursorBadge[] = [
   {
     id: 'badge-4',
     text: 'Photographer',
-    color: '#56AAB4',
+    color: '#8DC152',
     arrowPosition: 'right',
     left: '12.8%',
     top: '59.6%',
@@ -67,8 +69,8 @@ export const CURSOR_BADGES: CursorBadge[] = [
   },
   {
     id: 'badge-5',
-    text: 'Photographer',
-    color: '#F2BE63',
+    text: '“Aashi didi”',
+    color: '#F2B35A',
     arrowPosition: 'left',
     left: '76.2%',
     top: '62.4%',
@@ -80,7 +82,7 @@ export const CURSOR_BADGES: CursorBadge[] = [
   {
     id: 'badge-6',
     text: 'Educator',
-    color: '#E38E45',
+    color: '#E8913F',
     arrowPosition: 'right',
     left: '18.9%',
     top: '87.8%',
@@ -92,7 +94,7 @@ export const CURSOR_BADGES: CursorBadge[] = [
   {
     id: 'badge-7',
     text: 'Painter',
-    color: '#F4B3B0',
+    color: '#F4A89E',
     arrowPosition: 'left',
     left: '63.5%',
     top: '87.4%',
@@ -159,9 +161,14 @@ export default function ProfileFrame({
     return () => observer.disconnect();
   }, []);
 
+  const wrapperStyle: CSSPropertiesWithVars = {
+    '--about-photo-scale': String(ABOUT_PHOTO_SCALE),
+  };
+
   return (
     <div
       ref={wrapperRef}
+      style={wrapperStyle}
       className={`profile-frame-wrapper ${isVisible ? 'is-visible' : 'is-offscreen'} ${className}`.trim()}
       aria-label="Profile design selection frame of Ayushi"
     >

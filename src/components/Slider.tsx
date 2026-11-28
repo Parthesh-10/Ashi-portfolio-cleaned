@@ -5,13 +5,13 @@ import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 
-interface TestimonialItem {
+export interface TestimonialItem {
   text: string;
   name: string;
   role: string;
 }
 
-const testimonials: TestimonialItem[] = [
+export const HOME_TESTIMONIALS: TestimonialItem[] = [
   {
     text: "Ayushi didn't just design our travel app, she shaped its flow and features too. Her ideas made the app smoother. Working with her felt easy and insightful from start to finish.",
     name: 'Rahul Kaushal',
@@ -97,7 +97,7 @@ export default function Slider() {
           },
         }}
       >
-        {testimonials.map((t, index) => (
+        {HOME_TESTIMONIALS.map((t, index) => (
           <SwiperSlide key={index}>
             <div className="testimonialContainer">
               <div className="quotesImg">

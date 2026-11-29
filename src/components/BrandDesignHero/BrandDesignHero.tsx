@@ -319,7 +319,7 @@ export interface BrandDesignHeroProps {
 
 export default function BrandDesignHero({
   bgSrc = '/hero/service-hero-desktop.jpg',
-  mobileBgSrc = '/hero/service-hero-mobile.jpg',
+  mobileBgSrc = '/hero/service-hero-mobile.jpeg',
   className = '',
 }: BrandDesignHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
@@ -482,7 +482,7 @@ export default function BrandDesignHero({
         aria-hidden="true"
       >
         <div
-          className="bdh-widget-slot bdh-slot-sales max-md:!left-auto max-md:!right-0 max-md:!top-[42%] max-md:!w-[118px] max-md:scale-[0.88] max-md:origin-top-right"
+          className="bdh-widget-slot bdh-slot-sales max-md:!left-auto max-md:!right-[2%] max-md:!top-[56%] max-md:!w-[122px] max-md:scale-[0.9] max-md:origin-top-right max-md:z-10"
           style={slotStyle({
             '--l': '44.0%',
             '--t': '36.4%',
@@ -511,7 +511,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-phone max-md:!left-[4%] max-md:!top-[74%] max-md:!w-[46px]"
+          className="bdh-widget-slot bdh-slot-phone max-md:!left-[6%] max-md:!top-[62%] max-md:!w-[46px] max-md:z-20"
           style={slotStyle({
             '--l': '55.7%',
             '--t': '44.8%',
@@ -641,7 +641,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-rohan max-md:!left-0 max-md:!top-[46%] max-md:!w-[225px] max-md:scale-[0.9] max-md:origin-top-left"
+          className="bdh-widget-slot bdh-slot-rohan max-md:!left-[4%] max-md:!top-[43%] max-md:!w-[235px] max-md:scale-[0.92] max-md:origin-top-left max-md:z-20"
           style={slotStyle({
             '--l': '11.3%',
             '--t': '26.0%',
@@ -695,7 +695,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-priya max-md:!left-auto max-md:!right-0 max-md:!top-[6%] max-md:!w-[185px] max-md:scale-[0.9] max-md:origin-top-right"
+          className="bdh-widget-slot bdh-slot-priya max-md:!left-auto max-md:!right-[2%] max-md:!top-[22%] max-md:!w-[185px] max-md:scale-[0.9] max-md:origin-top-right max-md:z-10"
           style={slotStyle({
             '--l': '24.7%',
             '--t': '15.4%',
@@ -727,7 +727,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-instagram max-md:!left-0 max-md:!top-[2%] max-md:!w-[125px] max-md:scale-[0.85] max-md:origin-top-left"
+          className="bdh-widget-slot bdh-slot-instagram max-md:!left-[4%] max-md:!top-[16%] max-md:!w-[125px] max-md:scale-[0.88] max-md:origin-top-left max-md:z-10"
           style={slotStyle({
             '--l': '12.2%',
             '--t': '3.1%',

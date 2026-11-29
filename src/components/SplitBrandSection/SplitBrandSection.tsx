@@ -14,15 +14,16 @@ export default function SplitBrandSection() {
       <div className="sbs-image-viewport">
         <div className="sbs-image-frame">
           <Image
-            src="/images/branding/which-one.webp"
-            alt="Split image: on the left, hands holding a smartphone displaying a cluttered, messy website with chaotic banners and colors; on the right, hands holding a smartphone displaying a clean, elegant fashion brand store with minimalist typography"
+            src="/images/branding/business-or-brand.jpg"
+            alt="Two phones side by side: a cluttered business website and a clean branded one"
             fill
             sizes="100vw"
+            quality={90}
             loading="lazy"
             decoding="async"
             placeholder="blur"
             blurDataURL={BLUR_SPLIT}
-            className="sbs-split-img"
+            className="sbs-split-img object-cover object-center"
           />
 
           <div className="sbs-center-divider" aria-hidden="true" />

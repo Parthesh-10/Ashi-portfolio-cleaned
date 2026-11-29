@@ -72,15 +72,15 @@ export default function ClientFeedbackApps({
   const content = (
     <div className="w-full box-border">
       <Reveal delay={0}>
-        <div className="w-full text-left box-border">
+        <div className="w-full text-center md:text-left box-border">
           {showEyebrow && (
-            <div className="dotContainer mb-1">
+            <div className="dotContainer mb-1 justify-center md:justify-start">
               <div className="dot" aria-hidden="true" />
               <span className="text-[16px] font-bold text-[#313944]">Client feedback</span>
             </div>
           )}
 
-          <h2 className="m-0 mb-4 text-[34px] md:text-[54px] font-normal leading-[1.15] text-[#313944] text-left">
+          <h2 className="m-0 mb-4 text-[34px] md:text-[54px] font-normal leading-[1.15] text-[#313944] text-center md:text-left">
             Don’t take it from me, take it from them.
           </h2>
         </div>

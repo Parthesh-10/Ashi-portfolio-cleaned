@@ -407,7 +407,7 @@ export default function DigitalMarketingPage() {
                 src={PAGE_DATA.difference.funnels[0].src}
                 alt={PAGE_DATA.difference.funnels[0].alt}
                 fill
-                sizes="(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 90vw"
+                sizes="(min-width: 1024px) 38vw, 50vw"
                 quality={85}
                 className="object-contain"
               />
@@ -419,7 +419,7 @@ export default function DigitalMarketingPage() {
                 src={PAGE_DATA.difference.funnels[1].src}
                 alt={PAGE_DATA.difference.funnels[1].alt}
                 fill
-                sizes="(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 90vw"
+                sizes="(min-width: 1024px) 38vw, 50vw"
                 quality={85}
                 className="object-contain"
               />

@@ -1177,7 +1177,7 @@ export default function PassageGallery({
       {/* Controls Hint Bar with Scroll to Glide and Continue Page Shortcut */}
       {!focusedItem && (
         <div
-          className="passage-hint-bar"
+          className="passage-hint-bar max-md:!hidden"
           aria-label="Gallery controls guide"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}

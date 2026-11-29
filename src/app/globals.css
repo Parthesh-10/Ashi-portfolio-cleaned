@@ -182,17 +182,16 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-    body.has-custom-cursor,
-    body.has-custom-cursor a,
-    body.has-custom-cursor button,
-    body.has-custom-cursor .clickable,
-    body.has-custom-cursor div {
+    html[data-custom-cursor="on"],
+    [data-custom-cursor="on"] *,
+    [data-custom-cursor="on"] *::before,
+    [data-custom-cursor="on"] *::after {
       cursor: none !important;
     }
 
-    body.has-custom-cursor input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
-    body.has-custom-cursor textarea,
-    body.has-custom-cursor [contenteditable="true"] {
+    [data-custom-cursor="on"] input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
+    [data-custom-cursor="on"] textarea,
+    [data-custom-cursor="on"] [contenteditable="true"] {
       cursor: text !important;
     }
   }
@@ -9924,7 +9923,6 @@ body[data-theme="dark"] {
   align-items: baseline;
   justify-content: center;
   z-index: 10;
-  cursor: default;
 }
 
 /* Mask wrapper around each individual letter */
@@ -9936,7 +9934,6 @@ body[data-theme="dark"] {
   line-height: 1.15;
   padding: 0.1em 0;
   box-sizing: content-box;
-  cursor: pointer;
 }
 
 /* Invisible phantom bold glyph to rigidly lock mask width to resting bold weight */
@@ -9958,7 +9955,8 @@ body[data-theme="dark"] {
   display: inline-block;
   font-family: var(--font-outfit), 'Outfit', sans-serif;
   font-weight: 700;
-  font-variation-settings: 'wght' 700;
+  --ah-t: 0;
+  font-variation-settings: 'wght' calc(700 - var(--ah-t, 0) * 500);
   color: #9375D7;
   transform: none;
   filter: none;
@@ -13956,7 +13954,7 @@ img.profile-frame-img {
     radial-gradient(45% 55% at 0% 80%,   #C0B4EA 0%, rgba(192, 180, 234, 0) 70%),
     radial-gradient(50% 60% at 55% 100%, #C5BAE9 0%, rgba(197, 186, 233, 0) 70%),
     radial-gradient(55% 60% at 100% 95%, #D9BEEB 0%, rgba(217, 190, 235, 0) 70%);
-  color: #ffffff;
+  color: #313944;
   box-shadow: 0 10px 24px rgba(118, 91, 186, 0.22);
 }
 
@@ -13973,7 +13971,7 @@ img.profile-frame-img {
   font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 700;
   text-align: center;
-  color: #ffffff;
+  color: #313944;
   line-height: 1.25;
   margin-bottom: 8px;
   position: relative;
@@ -14005,7 +14003,7 @@ img.profile-frame-img {
   font-family: var(--font-outfit), 'Outfit', sans-serif;
   font-weight: 700;
   font-size: clamp(14px, 1.25vw, 17px);
-  color: #ffffff;
+  color: #313944;
   line-height: 1.1;
   margin-bottom: 4px;
 }
@@ -14013,7 +14011,7 @@ img.profile-frame-img {
 .results-stat-lbl {
   font-family: var(--font-outfit), 'Outfit', sans-serif;
   font-size: clamp(9.5px, 0.8vw, 11px);
-  color: rgba(255, 255, 255, 0.9);
+  color: #313944;
   line-height: 1.2;
   text-align: center;
   display: -webkit-box;
@@ -14025,7 +14023,7 @@ img.profile-frame-img {
 .results-stat-divider {
   width: 1px;
   height: 38px;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(49, 57, 68, 0.25);
   align-self: center;
   flex-shrink: 0;
 }
@@ -14798,16 +14796,19 @@ img.profile-frame-img {
     margin-left: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
+    text-align: center !important;
   }
 
   .edits-section-eyebrow {
     font-size: 13px !important;
     margin-bottom: 10px !important;
+    text-align: center !important;
   }
 
   .ah-heading.edits-de-heading {
     font-size: clamp(34px, 8vw, 48px) !important;
     line-height: 1.15 !important;
+    text-align: center !important;
   }
 
   .edits-de-right {
@@ -14815,14 +14816,15 @@ img.profile-frame-img {
     width: 100% !important;
     max-width: 100% !important;
     margin-top: 24px !important;
-    align-items: flex-start !important;
+    align-items: center !important;
+    text-align: center !important;
   }
 
   .de-stats-row {
     display: flex !important;
     gap: 12px !important;
     width: 100% !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
   }
 
   .de-stat-card {
@@ -14836,25 +14838,38 @@ img.profile-frame-img {
     padding: 12px 10px !important;
     display: flex !important;
     flex-direction: column !important;
+    align-items: center !important;
     justify-content: flex-start !important;
     gap: 6px !important;
+    text-align: center !important;
   }
 
   .de-stat-num-row {
     font-size: clamp(26px, 6.8vw, 38px) !important;
     font-weight: 700 !important;
+    justify-content: center !important;
   }
 
   .de-stat-label {
     font-size: clamp(8px, 2.1vw, 10px) !important;
     font-weight: 600 !important;
     margin-top: 0 !important;
+    text-align: center !important;
   }
 
   .de-quote {
     font-size: clamp(18px, 4.8vw, 24px) !important;
     margin-top: 20px !important;
     max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  .edits-ow-header {
+    text-align: center !important;
+  }
+
+  .ah-heading.edits-ow-heading {
+    text-align: center !important;
   }
 }
 

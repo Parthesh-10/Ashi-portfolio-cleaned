@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Instrument_Serif } from 'next/font/google';
@@ -42,7 +42,67 @@ export const WORK_CARDS_DATA: WorkCardItem[] = [
   },
 ];
 
-export default function MyWorkApps() {
+const isVideoSrc = (src: string): boolean => /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+
+function WorkCardVideo({ src, ariaLabel }: { src: string; ariaLabel: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    video.muted = true;
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      video.loop = false;
+      video.pause();
+      return undefined;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      video.play().catch(() => {});
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={ariaLabel}
+      className="mw-card-img h-full w-full object-cover"
+    />
+  );
+}
+
+export interface MyWorkAppsProps {
+  cards?: WorkCardItem[];
+}
+
+export default function MyWorkApps({ cards = WORK_CARDS_DATA }: MyWorkAppsProps) {
   const sectionStyle: CSSPropertiesWithVars = {
     '--font-instrument-serif': instrumentSerif.style.fontFamily,
   };
@@ -70,11 +130,17 @@ export default function MyWorkApps() {
         </div>
 
         <ul className="mw-cards-list">
-          {WORK_CARDS_DATA.map((card, idx) => {
-            const hasImage = Boolean(card.src);
+          {cards.map((card, idx) => {
+            const hasMedia = Boolean(card.src);
+            const isVideo = hasMedia && isVideoSrc(card.src);
             const CardContent = (
               <div className="mw-card-inner">
-                {hasImage ? (
+                {isVideo ? (
+                  <WorkCardVideo
+                    src={card.src}
+                    ariaLabel={card.alt || `Case study ${idx + 1} video`}
+                  />
+                ) : hasMedia ? (
                   <Image
                     src={card.src}
                     alt={card.alt || `Case study ${idx + 1}`}

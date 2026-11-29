@@ -8,12 +8,14 @@ export default function CustomCursor() {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
 
-    // Detect touch-only / coarse pointer devices (e.g. mobile phones, iPads)
-    const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (isTouchOnly) return undefined;
+    // Only activate custom cursor on fine-pointer hover-capable devices
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isFinePointer) return undefined;
 
     const cursor = cursorRef.current;
     if (!cursor) return undefined;
+
+    document.documentElement.setAttribute('data-custom-cursor', 'on');
 
     let targetX = -100;
     let targetY = -100;
@@ -118,6 +120,7 @@ export default function CustomCursor() {
       document.documentElement.removeEventListener('mouseleave', onMouseLeave);
       document.documentElement.removeEventListener('mouseenter', onMouseEnter);
       document.body.classList.remove('has-custom-cursor');
+      document.documentElement.removeAttribute('data-custom-cursor');
     };
   }, []);
 

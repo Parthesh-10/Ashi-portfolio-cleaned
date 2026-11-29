@@ -57,7 +57,7 @@ export const FOLDER_CATEGORIES: FolderCategory[] = [
         link: '/service/branding',
       },
       {
-        src: '/folder-content/branding/card-right.webp',
+        src: '/folder-content/branding/card-right.png',
         alt: 'Branding & Strategy - Brand Guidelines',
         link: '/service/branding',
         hasBadge: true,
@@ -80,17 +80,17 @@ export const FOLDER_CATEGORIES: FolderCategory[] = [
     destination: '/service/edits',
     cards: [
       {
-        src: '/folder-content/design-edit/card-left.jpg',
+        src: '/folder-content/design-edit/card-left.jpeg',
         alt: 'Design & Edit - Commercial Campaign',
         link: '/service/edits',
       },
       {
-        src: '/folder-content/design-edit/card-middle.jpg',
+        src: '/folder-content/design-edit/card-middle.jpeg',
         alt: 'Design & Edit - Editorial Art',
         link: '/service/edits',
       },
       {
-        src: '/folder-content/design-edit/card-right.jpg',
+        src: '/folder-content/design-edit/card-right.jpeg',
         alt: 'Design & Edit - Creative Poster',
         link: '/service/edits',
         hasBadge: true,
@@ -179,17 +179,17 @@ export const FOLDER_CATEGORIES: FolderCategory[] = [
     destination: '/service/graphicdesign',
     cards: [
       {
-        src: '/folder-content/offline-marketing/card-left.jpg',
+        src: '/folder-content/offline-marketing/card-left.png',
         alt: 'Offline Marketing - Film Poster Promotion',
         link: '/service/graphicdesign',
       },
       {
-        src: '/folder-content/offline-marketing/card-middle.jpg',
+        src: '/folder-content/offline-marketing/card-middle.png',
         alt: 'Offline Marketing - Print Feature Editorial',
         link: '/service/graphicdesign',
       },
       {
-        src: '/folder-content/offline-marketing/card-right.jpg',
+        src: '/folder-content/offline-marketing/card-right.png',
         alt: 'Offline Marketing - Brand Print Advertisement',
         link: '/service/graphicdesign',
         hasBadge: true,

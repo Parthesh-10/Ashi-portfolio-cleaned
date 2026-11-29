@@ -1,57 +1,57 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
-const REST_WEIGHT = 700;
-const THIN_WEIGHT = 200;
-const APPROACH_TAU_MS = 80;
-const RELEASE_TAU_MS = 160;
-const POINTER_TAU_MS = 60;
-const IDLE_STOP_MS = 120;
-const RADIUS_FONT_RATIO = 0.85;
-const VERTICAL_SCALE = 0.5;
+const RADIUS_FONT_RATIO = 0.9;
+const LERP_ALPHA = 0.18;
+const IDLE_STOP_EPS = 0.001;
 
-function useLetterHoverEffect() {
+function useHeadlineProximityEffect(headingRef: React.RefObject<HTMLParagraphElement | null>) {
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
 
-    const bannerWrap = document.querySelector<HTMLElement>('.banner-wrap');
-    const textEl = document.querySelector<HTMLElement>('.hi-aashi-text');
+    const headingEl = headingRef.current;
     const heroContainer = document.querySelector<HTMLElement>('.header.container');
-    if (!bannerWrap || !textEl) return;
+    if (!headingEl) return undefined;
 
-    const letterEls = Array.from(textEl.querySelectorAll<HTMLElement>('.hi-letter'));
-    if (letterEls.length === 0) return;
+    const letterEls = Array.from(headingEl.querySelectorAll<HTMLElement>('.hi-letter'));
+    if (letterEls.length === 0) return undefined;
 
     interface CachedLetter {
       el: HTMLElement;
-      cx: number;
-      cy: number;
-      weight: number;
+      left: number;
+      right: number;
+      top: number;
+      bottom: number;
+      t: number;
       lastWritten: number;
     }
 
     const letters: CachedLetter[] = letterEls.map((el) => ({
       el,
-      cx: 0,
-      cy: 0,
-      weight: REST_WEIGHT,
-      lastWritten: REST_WEIGHT,
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+      t: 0,
+      lastWritten: 0,
     }));
 
-    let radius = 120;
+    let radius = 125 * RADIUS_FONT_RATIO;
 
     function measureLetters() {
-      if (!textEl || window.innerWidth < 768) return;
-      const fontSize = parseFloat(window.getComputedStyle(textEl).fontSize) || 120;
+      if (!headingEl || window.innerWidth < 768) return;
+      const fontSize = parseFloat(window.getComputedStyle(headingEl).fontSize) || 125;
       radius = fontSize * RADIUS_FONT_RATIO;
       const sx = window.scrollX;
       const sy = window.scrollY;
       for (const item of letters) {
-        const rect = item.el.getBoundingClientRect();
-        item.cx = rect.left + rect.width / 2 + sx;
-        item.cy = rect.top + rect.height / 2 + sy;
+        const r = item.el.getBoundingClientRect();
+        item.left = r.left + sx;
+        item.right = r.right + sx;
+        item.top = r.top + sy;
+        item.bottom = r.bottom + sy;
       }
     }
 
@@ -60,8 +60,9 @@ function useLetterHoverEffect() {
     let ro: ResizeObserver | undefined;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(measureLetters);
-      ro.observe(bannerWrap);
+      ro.observe(headingEl);
     }
+
     let mo: MutationObserver | undefined;
     if (typeof MutationObserver !== 'undefined' && heroContainer) {
       mo = new MutationObserver(() => {
@@ -71,76 +72,64 @@ function useLetterHoverEffect() {
       });
       mo.observe(heroContainer, { attributes: true, attributeFilter: ['data-intro'] });
     }
+
     window.addEventListener('resize', measureLetters);
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(measureLetters).catch(() => { });
+      document.fonts.ready.then(measureLetters).catch(() => {});
     }
 
     let pointerInside = false;
-    let pointerInitialized = false;
-    let rawX = 0;
-    let rawY = 0;
-    let smoothX = 0;
-    let smoothY = 0;
-    let lastMoveTime = 0;
+    let pointerX = 0;
+    let pointerY = 0;
     let rafId = 0;
-    let lastTime = 0;
 
     function startLoop() {
       if (rafId !== 0) return;
-      lastTime = performance.now();
       rafId = window.requestAnimationFrame(tick);
     }
 
-    function tick(now: number) {
+    function tick() {
       rafId = 0;
-      const dt = Math.min(Math.max(now - lastTime, 0), 50);
-      lastTime = now;
-
       if (window.innerWidth < 768 || heroContainer?.getAttribute('data-intro') === 'playing') {
+        for (const item of letters) {
+          item.t = 0;
+          item.lastWritten = 0;
+          item.el.style.removeProperty('--ah-t');
+        }
         return;
       }
 
-      if (pointerInside && pointerInitialized) {
-        const ptrAlpha = 1 - Math.exp(-dt / POINTER_TAU_MS);
-        smoothX += (rawX - smoothX) * ptrAlpha;
-        smoothY += (rawY - smoothY) * ptrAlpha;
-      }
-
-      let allWithinThreshold = true;
+      let anyActive = false;
 
       for (const item of letters) {
-        let target = REST_WEIGHT;
-        if (pointerInside && pointerInitialized) {
-          const dx = item.cx - smoothX;
-          const dy = (item.cy - smoothY) * VERTICAL_SCALE;
-          const d = Math.hypot(dx, dy);
+        let target = 0;
+        if (pointerInside) {
+          const nx = Math.max(item.left, Math.min(pointerX, item.right));
+          const ny = Math.max(item.top, Math.min(pointerY, item.bottom));
+          const d = Math.hypot(pointerX - nx, pointerY - ny);
           const u = Math.max(0, Math.min(1, 1 - d / radius));
-          const smoothstep = u * u * (3 - 2 * u);
-          target = REST_WEIGHT - (REST_WEIGHT - THIN_WEIGHT) * smoothstep;
+          target = u * u * (3 - 2 * u);
         }
 
-        const tau = target < item.weight ? APPROACH_TAU_MS : RELEASE_TAU_MS;
-        const alpha = 1 - Math.exp(-dt / tau);
-        item.weight += (target - item.weight) * alpha;
-
-        if (Math.abs(item.weight - target) > 0.3) {
-          allWithinThreshold = false;
-        } else if (!pointerInside && target === REST_WEIGHT) {
-          item.weight = REST_WEIGHT;
+        item.t += (target - item.t) * LERP_ALPHA;
+        if (!pointerInside && item.t < IDLE_STOP_EPS) {
+          item.t = 0;
+        } else if (item.t >= IDLE_STOP_EPS || target >= IDLE_STOP_EPS) {
+          anyActive = true;
         }
 
-        if (Math.abs(item.weight - item.lastWritten) > 0.1) {
-          item.el.style.fontVariationSettings = `'wght' ${item.weight.toFixed(1)}`;
-          item.lastWritten = item.weight;
+        if (Math.abs(item.t - item.lastWritten) > 0.0005 || (item.t === 0 && item.lastWritten !== 0)) {
+          if (item.t === 0) {
+            item.el.style.removeProperty('--ah-t');
+          } else {
+            item.el.style.setProperty('--ah-t', item.t.toFixed(4));
+          }
+          item.lastWritten = item.t;
         }
       }
 
-      const pointerIdle = !pointerInside || now - lastMoveTime >= IDLE_STOP_MS;
-      if (!pointerIdle || !allWithinThreshold) {
+      if (pointerInside || anyActive) {
         rafId = window.requestAnimationFrame(tick);
-      } else if (!pointerInside) {
-        pointerInitialized = false;
       }
     }
 
@@ -148,25 +137,18 @@ function useLetterHoverEffect() {
       if (e.pointerType !== 'mouse' || window.innerWidth < 768) return;
       if (heroContainer?.getAttribute('data-intro') === 'playing') return;
       pointerInside = true;
-      rawX = e.pageX;
-      rawY = e.pageY;
-      lastMoveTime = performance.now();
-      if (!pointerInitialized) {
-        smoothX = rawX;
-        smoothY = rawY;
-        pointerInitialized = true;
-      }
+      pointerX = e.pageX;
+      pointerY = e.pageY;
       startLoop();
     }
 
     function onPointerLeave() {
       pointerInside = false;
-      lastMoveTime = performance.now();
       startLoop();
     }
 
-    bannerWrap.addEventListener('pointermove', onPointerMove, { passive: true });
-    bannerWrap.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    headingEl.addEventListener('pointermove', onPointerMove, { passive: true });
+    headingEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
     return () => {
       if (rafId !== 0) {
@@ -175,13 +157,13 @@ function useLetterHoverEffect() {
       if (ro) ro.disconnect();
       if (mo) mo.disconnect();
       window.removeEventListener('resize', measureLetters);
-      bannerWrap.removeEventListener('pointermove', onPointerMove);
-      bannerWrap.removeEventListener('pointerleave', onPointerLeave);
+      headingEl.removeEventListener('pointermove', onPointerMove);
+      headingEl.removeEventListener('pointerleave', onPointerLeave);
       for (const item of letters) {
-        item.el.style.fontVariationSettings = '';
+        item.el.style.removeProperty('--ah-t');
       }
     };
-  }, []);
+  }, [headingRef]);
 }
 
 function useProfileScaleEffect() {
@@ -216,12 +198,7 @@ function useProfileScaleEffect() {
 }
 
 const HI_TEXT = "Hi! I'm Aashi";
-
-function buildLetters() {
-  return HI_TEXT.split('').map((ch, i) => ({ ch, i }));
-}
-
-const LETTERS = buildLetters();
+const HI_WORDS = HI_TEXT.split(' ');
 
 function SparkleSvg() {
   return (
@@ -252,8 +229,9 @@ function SparkleSvg() {
 }
 
 export default function HeroBanner() {
+  const headingRef = useRef<HTMLParagraphElement>(null);
   useProfileScaleEffect();
-  useLetterHoverEffect();
+  useHeadlineProximityEffect(headingRef);
   useEffect(() => {
     function updateHeroAlign() {
       if (typeof window === 'undefined') return;
@@ -321,32 +299,36 @@ export default function HeroBanner() {
         </div>
 
         <p
+          ref={headingRef}
           className="hi-aashi-text"
           aria-label="Hi! I'm Aashi"
         >
-          {LETTERS.map(({ ch, i }) => {
-            if (ch === ' ') {
-              return (
-                <span key={i} className="hi-space" aria-hidden="true">
-                  &nbsp;
+          {HI_WORDS.map((word, wordIdx) => (
+            <span key={wordIdx} className="inline-flex items-baseline whitespace-nowrap" aria-hidden="true">
+              {wordIdx > 0 && (
+                <span className="hi-space" aria-hidden="true">
+                  {' '}
                 </span>
-              );
-            }
-            return (
-              <span
-                key={i}
-                className="hi-letter-mask"
-                aria-hidden="true"
-              >
-                <span className="hi-phantom" aria-hidden="true">
-                  {ch}
+              )}
+              {word.split('').map((ch, charIdx) => (
+                <span
+                  key={`${wordIdx}-${charIdx}`}
+                  className="hi-letter-mask relative inline-block"
+                  aria-hidden="true"
+                >
+                  <span className="hi-phantom invisible font-bold" aria-hidden="true">
+                    {ch}
+                  </span>
+                  <span
+                    className="hi-letter absolute inset-0 flex items-center justify-center text-center font-bold"
+                    aria-hidden="true"
+                  >
+                    {ch}
+                  </span>
                 </span>
-                <span className="hi-letter">
-                  {ch}
-                </span>
-              </span>
-            );
-          })}
+              ))}
+            </span>
+          ))}
         </p>
       </div>
 

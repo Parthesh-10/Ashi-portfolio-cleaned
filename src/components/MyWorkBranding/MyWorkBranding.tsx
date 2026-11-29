@@ -18,9 +18,38 @@ const instrumentSerif = Instrument_Serif({
 const AUTOPLAY_MS = 4000;
 const TRANSITION_DURATION_MS = 400;
 const DRAG_THRESHOLD = 6;
-const REPEAT_SETS = 4;
 
-interface ThumbItem extends BrandingWorkSlide {
+const THUMB_SRC_BY_ID: Readonly<Record<string, string>> = {
+  'work-kochhars': '/images/branding/work/work-carousel-01.jpg',
+  'work-visible': '/images/branding/work/work-carousel-02.jpg',
+  'work-synctrip': '/images/branding/work/work-carousel-03.jpg',
+};
+
+const BOARD_SRC_BY_ID: Readonly<Record<string, string>> = {
+  'work-kochhars': '/images/branding/work/work-board-01.jpg',
+  'work-visible': '/images/branding/work/work-board-02.jpg',
+  'work-synctrip': '/images/branding/work/work-board-03.jpg',
+};
+
+const EXTRA_BRAND_THUMBS: readonly string[] = [
+  '/videos/work/brands/1.webp',
+  '/videos/work/brands/2.webp',
+  '/videos/work/brands/3.webp',
+  '/videos/work/brands/4.webp',
+  '/videos/work/brands/5.webp',
+  '/videos/work/brands/6.webp',
+  '/videos/work/brands/7.webp',
+  '/videos/work/brands/8.webp',
+  '/videos/work/brands/9.webp',
+  '/videos/work/brands/10.webp',
+  '/videos/work/brands/11.webp',
+] as const;
+
+interface ThumbItem {
+  id: string;
+  title: string;
+  thumb: string;
+  thumbAlt: string;
   originalIndex: number;
   isRepeat: boolean;
   uniqueKey: string;
@@ -57,18 +86,27 @@ export default function MyWorkBranding({ slides = BRANDING_WORK_SLIDES }: MyWork
   const thumbNodesRef = useRef<Array<HTMLButtonElement | null>>([]);
 
   const thumbItems = useMemo<ThumbItem[]>(() => {
-    const items: ThumbItem[] = [];
-    for (let set = 0; set < REPEAT_SETS; set++) {
-      slides.forEach((slide, sIdx) => {
-        items.push({
-          ...slide,
-          originalIndex: sIdx,
-          isRepeat: set > 0,
-          uniqueKey: `thumb-set-${set}-${slide.id || sIdx}`,
-        });
-      });
-    }
-    return items;
+    const baseItems: ThumbItem[] = slides.map((slide, sIdx) => ({
+      id: slide.id,
+      title: slide.title,
+      thumb: THUMB_SRC_BY_ID[slide.id] ?? slide.thumb,
+      thumbAlt: '',
+      originalIndex: sIdx,
+      isRepeat: false,
+      uniqueKey: `thumb-base-${slide.id || sIdx}`,
+    }));
+
+    const extraItems: ThumbItem[] = EXTRA_BRAND_THUMBS.map((src, idx) => ({
+      id: `brand-thumb-${idx + 1}`,
+      title: `Brand design work ${idx + 1}`,
+      thumb: src,
+      thumbAlt: 'Brand design work',
+      originalIndex: (slides.length + idx) % slides.length,
+      isRepeat: false,
+      uniqueKey: `thumb-extra-${idx + 1}`,
+    }));
+
+    return [...baseItems, ...extraItems];
   }, [slides]);
   const totalThumbSlots = thumbItems.length;
 
@@ -497,10 +535,11 @@ export default function MyWorkBranding({ slides = BRANDING_WORK_SLIDES }: MyWork
               const slideBody = (
                 <div className="mwb-slide-frame">
                   <Image
-                    src={slide.board}
+                    src={BOARD_SRC_BY_ID[slide.id] ?? slide.board}
                     alt={slide.alt}
                     width={1024}
-                    height={397}
+                    height={417}
+                    quality={90}
                     priority={sIdx === 0}
                     loading={isEager ? 'eager' : 'lazy'}
                     decoding="async"
@@ -579,13 +618,14 @@ export default function MyWorkBranding({ slides = BRANDING_WORK_SLIDES }: MyWork
                   >
                     <Image
                       src={item.thumb}
-                      alt=""
-                      width={600}
-                      height={530}
+                      alt={item.thumbAlt}
+                      width={1024}
+                      height={417}
+                      quality={85}
                       loading="lazy"
                       decoding="async"
-                      sizes="(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 153px"
-                      className="mwb-thumb-image"
+                      sizes="(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 175px"
+                      className="mwb-thumb-image object-cover"
                       draggable={false}
                     />
                   </button>

@@ -194,7 +194,7 @@ export default function FunnelParallaxStage({
         <div className="edits-page-container box-border">
           {header}
 
-          <div className="mx-auto mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-2 gap-0 w-full lg:w-[75.7%] max-w-[1454px]">
+          <div className="mx-auto mt-8 md:mt-12 grid grid-cols-2 gap-2 md:gap-0 w-full lg:w-[75.7%] max-w-[1454px]">
             <div
               ref={yellowRef}
               className="translate-y-[var(--yf-y,0px)] scale-[var(--yf-scale,1)] opacity-[var(--yf-o,1)]"

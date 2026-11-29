@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import PageContainer from '@/components/PageContainer';
 import type { CSSPropertiesWithVars } from '@/types/css';
@@ -313,11 +313,13 @@ function ArrowUpRightIcon() {
 
 export interface BrandDesignHeroProps {
   bgSrc?: string;
+  mobileBgSrc?: string;
   className?: string;
 }
 
 export default function BrandDesignHero({
-  bgSrc = '/hero/service-hero.jpg',
+  bgSrc = '/hero/service-hero-desktop.jpg',
+  mobileBgSrc = '/hero/service-hero-mobile.jpg',
   className = '',
 }: BrandDesignHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
@@ -416,10 +418,28 @@ export default function BrandDesignHero({
 
   const slotStyle = (vars: CSSPropertiesWithVars): CSSPropertiesWithVars => vars;
 
+  const { props: desktopBgProps } = getImageProps({
+    src: bgSrc,
+    alt: '',
+    fill: true,
+    loading: 'eager',
+    sizes: '100vw',
+    quality: 90,
+  });
+
+  const { props: mobileBgProps } = getImageProps({
+    src: mobileBgSrc,
+    alt: '',
+    fill: true,
+    loading: 'eager',
+    sizes: '100vw',
+    quality: 85,
+  });
+
   return (
     <section
       ref={heroRef}
-      className={`brand-hero-section max-lg:!p-0 ${isReady ? 'is-ready' : ''} ${isVisible ? 'is-visible' : 'is-offscreen'} ${className}`.trim()}
+      className={`brand-hero-section relative isolate overflow-hidden max-lg:!p-0 max-md:min-h-[100svh] ${isReady ? 'is-ready' : ''} ${isVisible ? 'is-visible' : 'is-offscreen'} ${className}`.trim()}
       aria-label="Brand Design Services"
     >
       <noscript>
@@ -435,23 +455,34 @@ export default function BrandDesignHero({
         />
       </noscript>
 
-      <div className="brand-hero-bg-wrap relative overflow-hidden">
-        <Image
-          src={bgSrc}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          quality={90}
-          className="brand-hero-bg-img object-cover"
-          onLoad={handleImageLoad}
+      <div className="brand-hero-bg-wrap absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <picture className="absolute inset-0 block h-full w-full">
+          <source
+            media="(min-width: 768px)"
+            srcSet={desktopBgProps.srcSet}
+            sizes={desktopBgProps.sizes}
+          />
+          <img
+            {...mobileBgProps}
+            alt=""
+            fetchPriority="high"
+            loading="eager"
+            onLoad={handleImageLoad}
+            className="brand-hero-bg-img absolute inset-0 h-full w-full object-cover max-md:!object-[62%_82%] md:object-center"
+          />
+        </picture>
+        <div
+          className="brand-hero-overlay max-md:!bg-[linear-gradient(180deg,rgba(10,8,20,0.62)_0%,rgba(10,8,20,0.25)_45%,rgba(10,8,20,0.68)_100%)]"
+          aria-hidden="true"
         />
-        <div className="brand-hero-overlay" aria-hidden="true" />
       </div>
 
-      <div className="brand-hero-widgets-layer" aria-hidden="true">
+      <div
+        className="brand-hero-widgets-layer max-md:!top-[calc(var(--navbar-h,72px)+135px)] max-md:!bottom-[220px] max-md:!left-6 max-md:!right-6 max-md:!w-auto max-md:!h-auto"
+        aria-hidden="true"
+      >
         <div
-          className="bdh-widget-slot bdh-slot-sales"
+          className="bdh-widget-slot bdh-slot-sales max-md:!left-auto max-md:!right-0 max-md:!top-[42%] max-md:!w-[118px] max-md:scale-[0.88] max-md:origin-top-right"
           style={slotStyle({
             '--l': '44.0%',
             '--t': '36.4%',
@@ -480,7 +511,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-phone"
+          className="bdh-widget-slot bdh-slot-phone max-md:!left-[4%] max-md:!top-[74%] max-md:!w-[46px]"
           style={slotStyle({
             '--l': '55.7%',
             '--t': '44.8%',
@@ -610,7 +641,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-rohan"
+          className="bdh-widget-slot bdh-slot-rohan max-md:!left-0 max-md:!top-[46%] max-md:!w-[225px] max-md:scale-[0.9] max-md:origin-top-left"
           style={slotStyle({
             '--l': '11.3%',
             '--t': '26.0%',
@@ -664,7 +695,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-priya"
+          className="bdh-widget-slot bdh-slot-priya max-md:!left-auto max-md:!right-0 max-md:!top-[6%] max-md:!w-[185px] max-md:scale-[0.9] max-md:origin-top-right"
           style={slotStyle({
             '--l': '24.7%',
             '--t': '15.4%',
@@ -696,7 +727,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-instagram"
+          className="bdh-widget-slot bdh-slot-instagram max-md:!left-0 max-md:!top-[2%] max-md:!w-[125px] max-md:scale-[0.85] max-md:origin-top-left"
           style={slotStyle({
             '--l': '12.2%',
             '--t': '3.1%',
@@ -735,9 +766,9 @@ export default function BrandDesignHero({
         </div>
       </div>
 
-      <PageContainer className="brand-hero-text-container pointer-events-none absolute inset-0 z-20 h-full w-full max-lg:static max-lg:flex max-lg:min-h-[100svh] max-lg:flex-col max-lg:justify-between max-lg:pt-[calc(var(--navbar-h,72px)+20px)] max-lg:pb-12 max-lg:pointer-events-auto">
+      <PageContainer className="brand-hero-text-container pointer-events-none absolute inset-0 z-20 h-full w-full max-lg:static max-lg:flex max-lg:min-h-[100svh] max-lg:flex-col max-lg:justify-between max-lg:pt-[calc(var(--navbar-h,72px)+20px)] max-lg:pb-12 max-md:!px-6 max-md:!pb-24 max-lg:pointer-events-auto">
         <div className="relative h-full w-full max-lg:contents">
-          <h1 className="brand-hero-headline !right-0 !max-w-[32%] text-right pointer-events-auto">
+          <h1 className="brand-hero-headline md:!right-0 md:!max-w-[32%] md:text-right max-md:!max-w-full max-md:!text-left max-md:!text-[clamp(1.75rem,8vw,2.5rem)] max-md:text-balance pointer-events-auto">
             We&apos;ll make you want
             <br />
             to increase your
@@ -745,12 +776,12 @@ export default function BrandDesignHero({
             marketing budget!
           </h1>
 
-          <p className="brand-hero-message !left-0 lg:!top-[58%] !max-w-[31%] pointer-events-auto">
+          <p className="brand-hero-message md:!left-0 lg:!top-[58%] md:!max-w-[31%] max-md:!max-w-full max-md:!text-left pointer-events-auto">
             Because when marketing starts bringing in results, you&apos;ll want to do more of it.
           </p>
 
-          <div className="brand-hero-buttons-row !left-0 pointer-events-auto">
-            <Link href="/contact" className="bdh-btn-see-how clickable">
+          <div className="brand-hero-buttons-row md:!left-0 pointer-events-auto">
+            <Link href="/contact" className="bdh-btn-see-how clickable max-md:min-h-[44px]">
               <video
                 ref={seeHowVideoRef}
                 className="bdh-btn-video"
@@ -767,7 +798,7 @@ export default function BrandDesignHero({
               <span className="bdh-btn-border" aria-hidden="true" />
               <span className="bdh-btn-text">See how?</span>
             </Link>
-            <Link href="#services" className="bdh-btn-explore clickable">
+            <Link href="#services" className="bdh-btn-explore clickable max-md:min-h-[44px]">
               <span>Explore services</span>
             </Link>
           </div>

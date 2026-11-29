@@ -69,6 +69,46 @@ export const STEPS_DATA: HowItWorksStep[] = [
   },
 ];
 
+export interface StepScreenImage {
+  readonly src: string;
+  readonly alt: string;
+}
+
+export const STEP_SCREEN_IMAGES: readonly StepScreenImage[] = [
+  {
+    src: '/images/service/uiuxdesign/process/step-01.png',
+    alt: 'UI/UX process step 1: Discovery Call',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-02.png',
+    alt: 'UI/UX process step 2: Research & Strategy',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-03.png',
+    alt: 'UI/UX process step 3: Planning & Architecture',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-04.png',
+    alt: 'UI/UX process step 4: UI/UX Design',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-05.png',
+    alt: 'UI/UX process step 5: Prototyping & Approval',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-06.jpg',
+    alt: 'UI/UX process step 6: Development',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-07.png',
+    alt: 'UI/UX process step 7: Testing & Optimisation',
+  },
+  {
+    src: '/images/service/uiuxdesign/process/step-08.png',
+    alt: 'UI/UX process step 8: Launch & Handover',
+  },
+] as const;
+
 type StepVisualState = 'upcoming' | 'active' | 'completed';
 
 export default function HowItWorksApps() {
@@ -248,14 +288,14 @@ export default function HowItWorksApps() {
             <p className="hiw-sub">A clear process. Thoughtful design. No guesswork.</p>
           </div>
 
-          <div className="hiw-row">
+          <div className="hiw-row lg:mt-6 2xl:mt-12">
             <div className="hiw-stepper-col">
-              <div className="hiw-timeline-line-track" aria-hidden="true">
+              <div className="hiw-timeline-line-track z-0" aria-hidden="true">
                 <div className="hiw-timeline-line-base" />
                 <div className="hiw-timeline-line-fill" />
               </div>
 
-              <ol className="hiw-steps-list">
+              <ol className="hiw-steps-list relative z-10">
                 {STEPS_DATA.map((step, idx) => {
                   let state: StepVisualState = 'upcoming';
                   if (idx < activeIndex) state = 'completed';
@@ -276,13 +316,13 @@ export default function HowItWorksApps() {
                     >
                       <button
                         type="button"
-                        className="hiw-step-btn"
+                        className="hiw-step-btn relative z-10 lg:py-2.5 2xl:py-4"
                         onClick={() => handleStepClick(idx)}
                         aria-expanded={state === 'active'}
                         aria-current={state === 'active' ? 'step' : undefined}
                         aria-controls={`hiw-desc-${idx}`}
                       >
-                        <div className={`hiw-circle hiw-circle-${state}`}>
+                        <div className={`hiw-circle hiw-circle-${state} relative z-20`}>
                           <div className="hiw-circle-inner">
                             <span
                               className={`hiw-circle-num ${
@@ -338,15 +378,40 @@ export default function HowItWorksApps() {
 
             <div className="hiw-laptop-col is-revealed">
               <div className="hiw-laptop-sticky">
-                <Image
-                  src="/images/how-it-works-laptop.png"
-                  alt="Silver laptop mockup with clean blank display"
-                  width={888}
-                  height={626}
-                  priority={false}
-                  className="hiw-laptop-img"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 46vw, 40vw"
-                />
+                <div className="relative w-full">
+                  <Image
+                    src="/images/how-it-works-laptop.png"
+                    alt="Silver laptop mockup displaying the active process step"
+                    width={888}
+                    height={626}
+                    priority={false}
+                    className="hiw-laptop-img"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 46vw, 40vw"
+                  />
+                  <div className="absolute left-[16.8%] top-[17.61%] w-[64.84%] h-[57.98%] overflow-hidden rounded-[4px] pointer-events-none">
+                    {STEP_SCREEN_IMAGES.map((screenImg, idx) => {
+                      const isActive = idx === activeIndex;
+                      const shouldEagerLoad = idx === activeIndex || idx === activeIndex + 1;
+                      return (
+                        <Image
+                          key={screenImg.src}
+                          src={screenImg.src}
+                          alt={screenImg.alt}
+                          fill
+                          quality={85}
+                          loading={shouldEagerLoad ? 'eager' : 'lazy'}
+                          sizes="(min-width: 1024px) 45vw, 90vw"
+                          aria-hidden={!isActive}
+                          className={`object-contain object-top transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                            isActive
+                              ? 'opacity-100 scale-100'
+                              : 'opacity-0 scale-[1.02]'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

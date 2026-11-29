@@ -79,10 +79,10 @@ export default function WhyItMattersBranding() {
 
         <div className="wim-branding-slider-wrap">
           <ComparisonSlider
-            beforeSrc="/images/branding/before.webp"
-            afterSrc="/images/branding/after.webp"
-            beforeAlt="Unbranded retail shop scene showing a woman holding a phone with generic unbranded black and white chips packaging"
-            afterAlt="Branded retail shop scene showing a woman holding a phone with vibrant colorful Lipty chips packaging and bizzy branding"
+            beforeSrc="/images/branding/branding-before.jpg"
+            afterSrc="/images/branding/branding-after.jpg"
+            beforeAlt="Before: unbranded product"
+            afterAlt="After: branded packaging and website"
           />
         </div>
 

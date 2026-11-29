@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import AnimatedHeading, { type AnimatedHeadingSegment } from '@/components/AnimatedHeading';
 import ServiceIntro, { type RawStatInput } from '@/components/ServiceIntro/ServiceIntro';
 import Reveal from '@/components/Reveal';
@@ -19,8 +20,10 @@ export interface EditsWorkCard {
   brand: string;
   views: string;
   background: string;
-  poster: string;
-  video: string;
+  poster?: string;
+  video?: string;
+  image?: string;
+  alt?: string;
 }
 
 export interface EditsWorkData {
@@ -86,77 +89,298 @@ export const OUR_WORK_DATA: EditsWorkData = {
   ],
   categories: ['All', 'Reels', 'Posts', 'Brand kits'],
   cards: [
+    // Reels (8)
     {
-      id: 'work-1',
+      id: 'reel-01',
       type: 'reel',
-      brand: 'Aashi Designz',
-      views: '120K',
+      brand: 'Work 01',
+      views: '',
       background: 'linear-gradient(180deg, #EDE3FA 0%, #AE88E8 100%)',
-      poster: '',
-      video: '/videos/work/work-01.mp4',
+      poster: '/videos/work/reels/work-01-poster.jpg',
+      video: '/videos/work/reels/work-01.mp4',
     },
     {
-      id: 'work-2',
+      id: 'reel-02',
       type: 'reel',
-      brand: 'GL Brand',
-      views: '95K',
+      brand: 'Work 02',
+      views: '',
       background: 'linear-gradient(180deg, #EAF77F 0%, #C9B4DC 55%, #AE88E8 100%)',
-      poster: '',
-      video: '/videos/work/work-02.mp4',
+      poster: '/videos/work/reels/work-02-poster.jpg',
+      video: '/videos/work/reels/work-02.mp4',
     },
     {
-      id: 'work-3',
+      id: 'reel-03',
       type: 'reel',
-      brand: 'Kiswah',
-      views: '180K',
+      brand: 'Work 03',
+      views: '',
       background: 'linear-gradient(180deg, #F8D6A8 0%, #F2B0AB 100%)',
-      poster: '',
-      video: '/videos/work/work-03.mp4',
+      poster: '/videos/work/reels/work-03-poster.jpg',
+      video: '/videos/work/reels/work-03.mp4',
     },
     {
-      id: 'work-4',
-      type: 'post',
-      brand: 'Kochhars',
-      views: '240K',
-      background: 'linear-gradient(160deg, #A8C4F8 0%, #AE88E8 100%)',
-      poster: '',
-      video: '/videos/work/work-04.mp4',
-    },
-    {
-      id: 'work-5',
-      type: 'brand kit',
-      brand: 'Kochhars Intro',
-      views: '88K',
-      background: 'linear-gradient(180deg, #F6DDEB 0%, #F8F0FA 100%)',
-      poster: '',
-      video: '/videos/work/work-05.mp4',
-    },
-    {
-      id: 'work-6',
+      id: 'reel-04',
       type: 'reel',
-      brand: 'Manifest',
-      views: '310K',
+      brand: 'Work 04',
+      views: '',
+      background: 'linear-gradient(160deg, #A8C4F8 0%, #AE88E8 100%)',
+      poster: '/videos/work/reels/work-04-poster.jpg',
+      video: '/videos/work/reels/work-04.mp4',
+    },
+    {
+      id: 'reel-05',
+      type: 'reel',
+      brand: 'Work 05',
+      views: '',
+      background: 'linear-gradient(180deg, #F6DDEB 0%, #F8F0FA 100%)',
+      poster: '/videos/work/reels/work-05-poster.jpg',
+      video: '/videos/work/reels/work-05.mp4',
+    },
+    {
+      id: 'reel-06',
+      type: 'reel',
+      brand: 'Work 06',
+      views: '',
       background: 'linear-gradient(180deg, #E2CBFF 0%, #F2B0AB 100%)',
-      poster: '',
-      video: '/videos/work/work-06.mp4',
+      poster: '/videos/work/reels/work-06-poster.jpg',
+      video: '/videos/work/reels/work-06.mp4',
     },
     {
-      id: 'work-7',
-      type: 'post',
-      brand: 'Next Burger',
-      views: '145K',
+      id: 'reel-07',
+      type: 'reel',
+      brand: 'Work 07',
+      views: '',
       background: 'linear-gradient(180deg, #EAF77F 0%, #A8C4F8 100%)',
-      poster: '',
-      video: '/videos/work/work-07.mp4',
+      poster: '/videos/work/reels/work-07-poster.jpg',
+      video: '/videos/work/reels/work-07.mp4',
     },
     {
-      id: 'work-8',
-      type: 'brand kit',
-      brand: 'Tex Studio',
-      views: '75K',
+      id: 'reel-08',
+      type: 'reel',
+      brand: 'Work 08',
+      views: '',
       background: 'linear-gradient(180deg, #F8D6A8 0%, #AE88E8 100%)',
-      poster: '',
-      video: '/videos/work/work-08.mp4',
+      poster: '/videos/work/reels/work-08-poster.jpg',
+      video: '/videos/work/reels/work-08.mp4',
+    },
+
+    // Posts (13)
+    {
+      id: 'post-01',
+      type: 'post',
+      brand: 'Advertisement Right',
+      views: '',
+      background: 'linear-gradient(180deg, #EDE3FA 0%, #AE88E8 100%)',
+      image: '/videos/work/posts/advertisement-right.webp',
+      alt: 'Advertisement Right post design',
+    },
+    {
+      id: 'post-02',
+      type: 'post',
+      brand: 'Article 3 Left',
+      views: '',
+      background: 'linear-gradient(180deg, #F6DDEB 0%, #F8F0FA 100%)',
+      image: '/videos/work/posts/article-3-left.webp',
+      alt: 'Article 3 Left post design',
+    },
+    {
+      id: 'post-03',
+      type: 'post',
+      brand: 'Celebs In Printed Clothes',
+      views: '',
+      background: 'linear-gradient(180deg, #F8D6A8 0%, #F2B0AB 100%)',
+      image: '/videos/work/posts/celebs-in-printed-clothes.webp',
+      alt: 'Celebs in printed clothes post design',
+    },
+    {
+      id: 'post-04',
+      type: 'post',
+      brand: 'Copy Of Fashion Sale',
+      views: '',
+      background: 'linear-gradient(160deg, #A8C4F8 0%, #AE88E8 100%)',
+      image: '/videos/work/posts/copy-of-fashion-sale.webp',
+      alt: 'Fashion sale post design',
+    },
+    {
+      id: 'post-05',
+      type: 'post',
+      brand: 'Cover',
+      views: '',
+      background: 'linear-gradient(180deg, #E2CBFF 0%, #F2B0AB 100%)',
+      image: '/videos/work/posts/cover-post.webp',
+      alt: 'Editorial cover post design',
+    },
+    {
+      id: 'post-06',
+      type: 'post',
+      brand: 'Cover 1',
+      views: '',
+      background: 'linear-gradient(180deg, #EAF77F 0%, #C9B4DC 55%, #AE88E8 100%)',
+      image: '/videos/work/posts/cover-1.webp',
+      alt: 'Editorial cover variant post design',
+    },
+    {
+      id: 'post-07',
+      type: 'post',
+      brand: 'Dot Visible Brochure',
+      views: '',
+      background: 'linear-gradient(180deg, #EAF77F 0%, #A8C4F8 100%)',
+      image: '/videos/work/posts/dot-visible-brochure.webp',
+      alt: 'Dot Visible brochure post design',
+    },
+    {
+      id: 'post-08',
+      type: 'post',
+      brand: 'Halloween Fashion',
+      views: '',
+      background: 'linear-gradient(180deg, #F8D6A8 0%, #AE88E8 100%)',
+      image: '/videos/work/posts/get-ready-to-be-fearlessly-fashionable-this-halloween.webp',
+      alt: 'Halloween fashion post design',
+    },
+    {
+      id: 'post-09',
+      type: 'post',
+      brand: 'KMP Statics',
+      views: '',
+      background: 'linear-gradient(180deg, #EDE3FA 0%, #AE88E8 100%)',
+      image: '/videos/work/posts/kmp-statics.webp',
+      alt: 'KMP statics post design',
+    },
+    {
+      id: 'post-10',
+      type: 'post',
+      brand: 'Kochhars Static',
+      views: '',
+      background: 'linear-gradient(180deg, #F6DDEB 0%, #F8F0FA 100%)',
+      image: '/videos/work/posts/kochhars-static.webp',
+      alt: 'Kochhars static post design',
+    },
+    {
+      id: 'post-11',
+      type: 'post',
+      brand: 'Malai',
+      views: '',
+      background: 'linear-gradient(180deg, #F8D6A8 0%, #F2B0AB 100%)',
+      image: '/videos/work/posts/malai-post.webp',
+      alt: 'Malai static post design',
+    },
+    {
+      id: 'post-12',
+      type: 'post',
+      brand: 'SyncTrip Adventure',
+      views: '',
+      background: 'linear-gradient(160deg, #A8C4F8 0%, #AE88E8 100%)',
+      image: '/videos/work/posts/plan-your-adventure-together-on-synctrip.webp',
+      alt: 'Plan your adventure together on SyncTrip post design',
+    },
+    {
+      id: 'post-13',
+      type: 'post',
+      brand: 'SyncTrip Adventure 1',
+      views: '',
+      background: 'linear-gradient(180deg, #E2CBFF 0%, #F2B0AB 100%)',
+      image: '/videos/work/posts/plan-your-adventure-together-on-synctrip-1.webp',
+      alt: 'Plan your adventure together on SyncTrip variant post design',
+    },
+
+    // Brand kits (11)
+    {
+      id: 'brand-kit-01',
+      type: 'brand kit',
+      brand: 'Brand Kit 01',
+      views: '',
+      background: 'linear-gradient(180deg, #EDE3FA 0%, #AE88E8 100%)',
+      image: '/videos/work/brands/1.webp',
+      alt: 'Brand Kit 01 work sample',
+    },
+    {
+      id: 'brand-kit-02',
+      type: 'brand kit',
+      brand: 'Brand Kit 02',
+      views: '',
+      background: 'linear-gradient(180deg, #EAF77F 0%, #C9B4DC 55%, #AE88E8 100%)',
+      image: '/videos/work/brands/2.webp',
+      alt: 'Brand Kit 02 work sample',
+    },
+    {
+      id: 'brand-kit-03',
+      type: 'brand kit',
+      brand: 'Brand Kit 03',
+      views: '',
+      background: 'linear-gradient(180deg, #F8D6A8 0%, #F2B0AB 100%)',
+      image: '/videos/work/brands/3.webp',
+      alt: 'Brand Kit 03 work sample',
+    },
+    {
+      id: 'brand-kit-04',
+      type: 'brand kit',
+      brand: 'Brand Kit 04',
+      views: '',
+      background: 'linear-gradient(160deg, #A8C4F8 0%, #AE88E8 100%)',
+      image: '/videos/work/brands/4.webp',
+      alt: 'Brand Kit 04 work sample',
+    },
+    {
+      id: 'brand-kit-05',
+      type: 'brand kit',
+      brand: 'Brand Kit 05',
+      views: '',
+      background: 'linear-gradient(180deg, #F6DDEB 0%, #F8F0FA 100%)',
+      image: '/videos/work/brands/5.webp',
+      alt: 'Brand Kit 05 work sample',
+    },
+    {
+      id: 'brand-kit-06',
+      type: 'brand kit',
+      brand: 'Brand Kit 06',
+      views: '',
+      background: 'linear-gradient(180deg, #E2CBFF 0%, #F2B0AB 100%)',
+      image: '/videos/work/brands/6.webp',
+      alt: 'Brand Kit 06 work sample',
+    },
+    {
+      id: 'brand-kit-07',
+      type: 'brand kit',
+      brand: 'Brand Kit 07',
+      views: '',
+      background: 'linear-gradient(180deg, #EAF77F 0%, #A8C4F8 100%)',
+      image: '/videos/work/brands/7.webp',
+      alt: 'Brand Kit 07 work sample',
+    },
+    {
+      id: 'brand-kit-08',
+      type: 'brand kit',
+      brand: 'Brand Kit 08',
+      views: '',
+      background: 'linear-gradient(180deg, #F8D6A8 0%, #AE88E8 100%)',
+      image: '/videos/work/brands/8.webp',
+      alt: 'Brand Kit 08 work sample',
+    },
+    {
+      id: 'brand-kit-09',
+      type: 'brand kit',
+      brand: 'Brand Kit 09',
+      views: '',
+      background: 'linear-gradient(180deg, #EDE3FA 0%, #AE88E8 100%)',
+      image: '/videos/work/brands/9.webp',
+      alt: 'Brand Kit 09 work sample',
+    },
+    {
+      id: 'brand-kit-10',
+      type: 'brand kit',
+      brand: 'Brand Kit 10',
+      views: '',
+      background: 'linear-gradient(180deg, #F6DDEB 0%, #F8F0FA 100%)',
+      image: '/videos/work/brands/10.webp',
+      alt: 'Brand Kit 10 work sample',
+    },
+    {
+      id: 'brand-kit-11',
+      type: 'brand kit',
+      brand: 'Brand Kit 11',
+      views: '',
+      background: 'linear-gradient(180deg, #F8D6A8 0%, #F2B0AB 100%)',
+      image: '/videos/work/brands/11.webp',
+      alt: 'Brand Kit 11 work sample',
     },
   ],
   cta: {
@@ -304,6 +528,15 @@ export default function EditsShowcase({
                           src={card.video}
                           poster={card.poster || undefined}
                           ariaLabel={`${card.brand} ${card.type} video`}
+                        />
+                      ) : card.image ? (
+                        <Image
+                          src={card.image}
+                          alt={card.alt ?? `${card.brand} work sample`}
+                          fill
+                          quality={85}
+                          sizes="(min-width: 1024px) 222px, 190px"
+                          className="ow-card-video object-cover"
                         />
                       ) : null}
                     </div>

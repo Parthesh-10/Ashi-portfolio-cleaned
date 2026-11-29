@@ -4,8 +4,40 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import Link from 'next/link';
 import Image from 'next/image';
 import PageContainer from '@/components/PageContainer';
-import { OUTCOMES_DATA, HAS_OUTCOMES_IMAGES } from '@/constant/outcomes';
+import { OUTCOMES_DATA } from '@/constant/outcomes';
 import type { CSSPropertiesWithVars } from '@/types/css';
+
+interface OutcomeCardImage {
+  readonly src: string;
+  readonly alt: string;
+}
+
+const OUTCOME_CARD_IMAGES = {
+  'brand-visibility': {
+    src: '/card-icon/brand-visibility.jpg',
+    alt: 'Brand visibility preview',
+  },
+  'audience-engagement': {
+    src: '/card-icon/audience-engagement.png',
+    alt: 'Audience engagement preview',
+  },
+  'business-growth': {
+    src: '/card-icon/business-growth.png',
+    alt: 'Business growth preview',
+  },
+  'market-presence': {
+    src: '/card-icon/market-presence.png',
+    alt: 'Market presence preview',
+  },
+  'customer-acquisition': {
+    src: '/card-icon/customer-acquisition.png',
+    alt: 'Customer acquisition preview',
+  },
+  'brand-credibility': {
+    src: '/card-icon/brand-credibility.png',
+    alt: 'Brand credibility preview',
+  },
+} as const satisfies Record<string, OutcomeCardImage>;
 
 function UpRightArrow({
   className = '',
@@ -371,11 +403,11 @@ export default function ServiceOutcomes() {
   };
 
   useEffect(() => {
-    if (HAS_OUTCOMES_IMAGES && typeof window !== 'undefined') {
-      const activeItem = OUTCOMES_DATA[activeIndex];
-      if (activeItem?.image) {
+    if (typeof window !== 'undefined') {
+      const entry = OUTCOME_CARD_IMAGES[OUTCOMES_DATA[activeIndex]?.id as keyof typeof OUTCOME_CARD_IMAGES];
+      if (entry?.src) {
         const preImg = new window.Image();
-        preImg.src = activeItem.image;
+        preImg.src = entry.src;
         if (preImg.decode) {
           preImg.decode().catch(() => {});
         }
@@ -408,29 +440,29 @@ export default function ServiceOutcomes() {
           className={`outcomes-floating-card ${isHovered && !isTouchDevice ? 'is-visible' : ''}`}
           aria-hidden="true"
         >
-          {OUTCOMES_DATA.map((item, idx) => {
-            const isCardActive = idx === activeIndex;
-            return (
-              <div
-                key={item.id}
-                className={`outcomes-card-layer ${isCardActive ? 'is-active' : ''}`}
-              >
-                {HAS_OUTCOMES_IMAGES ? (
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    sizes="220px"
-                    className="outcomes-card-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="outcomes-card-placeholder" />
-                )}
-              </div>
-            );
-          })}
+          <div className="outcomes-card-placeholder" />
+          <div className="absolute inset-0 overflow-hidden rounded-[20px] pointer-events-none">
+            {OUTCOMES_DATA.map((item, idx) => {
+              const isCardActive = idx === activeIndex;
+              const imgData =
+                OUTCOME_CARD_IMAGES[item.id as keyof typeof OUTCOME_CARD_IMAGES];
+              return (
+                <Image
+                  key={item.id}
+                  src={imgData.src}
+                  alt={imgData.alt}
+                  fill
+                  quality={85}
+                  loading="eager"
+                  sizes="(min-width: 1024px) 20vw, 40vw"
+                  aria-hidden={!isCardActive}
+                  className={`object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none pointer-events-none ${
+                    isCardActive ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
 
         <div className="outcomes-top-area">

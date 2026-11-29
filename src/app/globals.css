@@ -10793,11 +10793,12 @@ body.intro-scroll-lock {
   .hiw-sticky-stage {
     position: sticky;
     top: var(--navbar-h, 66px);
-    height: calc(100dvh - var(--navbar-h, 66px));
+    min-height: calc(100dvh - var(--navbar-h, 66px));
+    height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(28px, 3vw, 44px) clamp(20px, 4vw, 48px);
+    padding: clamp(20px, 2.2vw, 36px) clamp(20px, 4vw, 48px) max(32px, clamp(20px, 2.5vw, 40px));
     box-sizing: border-box;
     overflow: visible;
   }
@@ -10915,12 +10916,13 @@ body.intro-scroll-lock {
 /* Continuous Timeline Track behind circles */
 .hiw-timeline-line-track {
   position: absolute;
-  left: 41px; /* 20px padding + 21px radius */
+  left: 43px; /* 20px padding + 2px border + 21px radius */
+  transform: translateX(-50%);
   top: 38px;
   bottom: 38px;
   width: 2px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 .hiw-timeline-line-base {
@@ -11240,7 +11242,7 @@ body.intro-scroll-lock {
   }
 
   .hiw-timeline-line-track {
-    left: 34px; /* 16px pad + 18px circle radius */
+    left: 36px; /* 16px pad + 2px border + 18px circle radius */
     top: 32px;
     bottom: 32px;
   }
@@ -13548,8 +13550,8 @@ body.intro-scroll-lock {
   --badge-font: 2.54cqw;
   --badge-pad-x: calc(0.55 * var(--h));
   --badge-radius: calc(0.18 * var(--h));
-  --arrow-w: calc(0.92 * var(--h));
-  --arrow-h: calc(0.76 * var(--h));
+  --arrow-w: calc(1.38 * var(--h));
+  --arrow-h: calc(1.14 * var(--h));
 }
 
 /* Photo Layer (High-DPI frame with photo, purple border, and all 8 handles) */
@@ -13703,7 +13705,7 @@ img.profile-frame-img {
 /* Cursor Arrow: width 0.86H, height 0.71H (1.2:1 ratio), vertical center 0.13H above label top */
 .profile-cursor-container {
   position: absolute;
-  top: calc(-0.49 * var(--h));
+  top: calc(-0.87 * var(--h));
   width: var(--arrow-w);
   height: var(--arrow-h);
   z-index: 2;

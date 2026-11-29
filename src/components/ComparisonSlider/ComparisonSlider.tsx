@@ -35,10 +35,10 @@ export interface ComparisonSliderProps {
 }
 
 export default function ComparisonSlider({
-  beforeSrc = '/images/branding/before.webp',
-  afterSrc = '/images/branding/after.webp',
-  beforeAlt = 'Unbranded retail shop scene showing a woman holding a phone with generic unbranded black and white chips packaging',
-  afterAlt = 'Branded retail shop scene showing a woman holding a phone with vibrant colorful Lipty chips packaging and bizzy branding',
+  beforeSrc = '/images/branding/branding-before.jpg',
+  afterSrc = '/images/branding/branding-after.jpg',
+  beforeAlt = 'Before: unbranded product',
+  afterAlt = 'After: branded packaging and website',
   beforeBlur = 'data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkAA4BaJYwCdAC3sFBAAQAA/vCDGd07qb/Gs9RaeT+QboP614e10ZgJS6nEvqXOWUwH+PYPRoGCP6Qk39XwBRXszN5E8/A4UAAA',
   afterBlur = 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAQCdASoQAAkAA4BaJQBOgBb9H5OAAP7wgxndOBW/N4RaNQjDkyN66zPCHai3qRvhiocW5DQfiQo6vPKh/5QKQsxwxuthYhTI+BxNCBhQcQDsDjRQQAAA',
 }: ComparisonSliderProps) {
@@ -417,7 +417,7 @@ export default function ComparisonSlider({
     <div className="cs-wrapper w-full flex flex-col items-center">
       <div
         ref={cardRef}
-        className={`cs-card relative aspect-video mx-auto w-full lg:w-[71.1%] max-w-[1365px] rounded-3xl overflow-hidden isolate border-2 border-[#111113] bg-[#111113] select-none cursor-ew-resize touch-pan-y ${isActive ? 'is-dragging' : ''}`}
+        className={`cs-card relative aspect-video mx-auto w-full lg:w-[71.1%] max-w-[1365px] rounded-3xl overflow-hidden isolate border-2 border-[#111113] bg-brand-lavender select-none cursor-ew-resize touch-pan-y ${isActive ? 'is-dragging' : ''}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -434,7 +434,7 @@ export default function ComparisonSlider({
             priority={false}
             placeholder="blur"
             blurDataURL={afterBlur}
-            className="cs-img object-cover"
+            className="cs-img object-cover object-center"
             onLoad={() => handleImageLoaded('after')}
           />
         </div>
@@ -449,7 +449,7 @@ export default function ComparisonSlider({
             priority={false}
             placeholder="blur"
             blurDataURL={beforeBlur}
-            className="cs-img object-cover"
+            className="cs-img object-cover object-center"
             onLoad={() => handleImageLoaded('before')}
           />
         </div>

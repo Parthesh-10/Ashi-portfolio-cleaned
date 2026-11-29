@@ -37,22 +37,49 @@ const SERVICE_ITEMS: ServiceItem[] = [
   },
 ];
 
+const CASE_STUDY_ITEMS: readonly ServiceItem[] = [
+  {
+    title: 'Aashidesignz',
+    desc: 'Pitch deck case study',
+    href: '/casestudy/aashidesignz',
+  },
+  {
+    title: 'Dot Visible',
+    desc: 'Brand identity & digital',
+    href: '/casestudy/dotvisible',
+  },
+  {
+    title: 'Synctrip',
+    desc: 'Product design & branding',
+    href: '/casestudy/synctrip',
+  },
+] as const;
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileCaseStudiesOpen, setMobileCaseStudiesOpen] = useState(false);
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const caseStudiesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownItemRef = useRef<HTMLLIElement | null>(null);
+  const caseStudiesItemRef = useRef<HTMLLIElement | null>(null);
   const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
+  const caseStudiesBtnRef = useRef<HTMLButtonElement | null>(null);
   const dropdownMenuRef = useRef<HTMLDivElement | null>(null);
+  const caseStudiesMenuRef = useRef<HTMLDivElement | null>(null);
 
   const isServicesActive =
     pathname === '/services' ||
     pathname.startsWith('/services/') ||
     pathname.startsWith('/service');
+
+  const isCaseStudiesActive =
+    pathname === '/casestudy' || pathname.startsWith('/casestudy/');
 
   // Close menu and dropdown when route changes
   if (prevPathname !== pathname) {
@@ -61,7 +88,9 @@ export default function Header() {
       setIsOpen(false);
     }
     setServicesOpen(false);
+    setCaseStudiesOpen(false);
     setMobileServicesOpen(false);
+    setMobileCaseStudiesOpen(false);
   }
 
   // Ensure clean light theme state
@@ -88,7 +117,9 @@ export default function Header() {
   const closeMenu = useCallback(() => {
     setIsOpen(false);
     setServicesOpen(false);
+    setCaseStudiesOpen(false);
     setMobileServicesOpen(false);
+    setMobileCaseStudiesOpen(false);
   }, []);
 
   const toggleMenu = useCallback(() => {
@@ -123,24 +154,39 @@ export default function Header() {
     };
   }, [isOpen]);
 
-  // Handle outside click & Escape key for desktop services dropdown
+  // Handle outside click & Escape key for desktop dropdowns
   useEffect(() => {
-    if (!servicesOpen) return;
+    if (!servicesOpen && !caseStudiesOpen) return;
 
     const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      const target = e.target as Node;
       if (
+        servicesOpen &&
         dropdownItemRef.current &&
-        !dropdownItemRef.current.contains(e.target as Node)
+        !dropdownItemRef.current.contains(target)
       ) {
         setServicesOpen(false);
+      }
+      if (
+        caseStudiesOpen &&
+        caseStudiesItemRef.current &&
+        !caseStudiesItemRef.current.contains(target)
+      ) {
+        setCaseStudiesOpen(false);
       }
     };
 
     const handleEscKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        setServicesOpen(false);
-        triggerBtnRef.current?.focus();
+        if (servicesOpen) {
+          setServicesOpen(false);
+          triggerBtnRef.current?.focus();
+        }
+        if (caseStudiesOpen) {
+          setCaseStudiesOpen(false);
+          caseStudiesBtnRef.current?.focus();
+        }
       }
     };
 
@@ -153,7 +199,7 @@ export default function Header() {
       document.removeEventListener('touchstart', handlePointerDown);
       document.removeEventListener('keydown', handleEscKey);
     };
-  }, [servicesOpen]);
+  }, [servicesOpen, caseStudiesOpen]);
 
   // Close dropdown when focus moves outside of the dropdown item container
   const handleDropdownBlur = (e: React.FocusEvent<HTMLLIElement>) => {
@@ -165,11 +211,21 @@ export default function Header() {
     }
   };
 
+  const handleCaseStudiesBlur = (e: React.FocusEvent<HTMLLIElement>) => {
+    if (
+      caseStudiesItemRef.current &&
+      !caseStudiesItemRef.current.contains(e.relatedTarget as Node | null)
+    ) {
+      setCaseStudiesOpen(false);
+    }
+  };
+
   // Hover handlers for services dropdown with debounce to prevent flicker
   const handleServicesEnter = () => {
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current);
     }
+    setCaseStudiesOpen(false);
     setServicesOpen(true);
   };
 
@@ -183,6 +239,7 @@ export default function Header() {
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current);
     }
+    setCaseStudiesOpen(false);
     setServicesOpen((prev) => !prev);
   };
 
@@ -190,9 +247,47 @@ export default function Header() {
     if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
       if (!servicesOpen) {
         e.preventDefault();
+        setCaseStudiesOpen(false);
         setServicesOpen(true);
         requestAnimationFrame(() => {
           const firstLink = dropdownMenuRef.current?.querySelector<HTMLAnchorElement>('a');
+          firstLink?.focus();
+        });
+      }
+    }
+  };
+
+  // Hover/click/keyboard handlers for case studies dropdown
+  const handleCaseStudiesEnter = () => {
+    if (caseStudiesTimeoutRef.current) {
+      clearTimeout(caseStudiesTimeoutRef.current);
+    }
+    setServicesOpen(false);
+    setCaseStudiesOpen(true);
+  };
+
+  const handleCaseStudiesLeave = () => {
+    caseStudiesTimeoutRef.current = setTimeout(() => {
+      setCaseStudiesOpen(false);
+    }, 180);
+  };
+
+  const handleCaseStudiesClick = () => {
+    if (caseStudiesTimeoutRef.current) {
+      clearTimeout(caseStudiesTimeoutRef.current);
+    }
+    setServicesOpen(false);
+    setCaseStudiesOpen((prev) => !prev);
+  };
+
+  const handleCaseStudiesKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+      if (!caseStudiesOpen) {
+        e.preventDefault();
+        setServicesOpen(false);
+        setCaseStudiesOpen(true);
+        requestAnimationFrame(() => {
+          const firstLink = caseStudiesMenuRef.current?.querySelector<HTMLAnchorElement>('a');
           firstLink?.focus();
         });
       }
@@ -312,6 +407,72 @@ export default function Header() {
                             pathname === item.href ? 'active' : ''
                           }`}
                           onClick={() => setServicesOpen(false)}
+                        >
+                          <span className="dropdown-link-title">{item.title}</span>
+                          <span className="dropdown-link-desc">{item.desc}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+
+              <li
+                ref={caseStudiesItemRef}
+                className="navbar-dropdown-item"
+                onMouseEnter={handleCaseStudiesEnter}
+                onMouseLeave={handleCaseStudiesLeave}
+                onBlur={handleCaseStudiesBlur}
+              >
+                <button
+                  type="button"
+                  ref={caseStudiesBtnRef}
+                  className={`${NAV_LINK_CLASS} navbar-dropdown-trigger whitespace-nowrap ${
+                    isCaseStudiesActive ? 'active' : ''
+                  } ${caseStudiesOpen ? 'dropdown-open' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded={caseStudiesOpen}
+                  aria-controls="casestudies-dropdown-menu"
+                  onClick={handleCaseStudiesClick}
+                  onKeyDown={handleCaseStudiesKeyDown}
+                >
+                  <span>Case Studies</span>
+                  <svg
+                    className={`navbar-chevron ${caseStudiesOpen ? 'rotated' : ''}`}
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 1L5 5L9 1"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+
+                <div
+                  id="casestudies-dropdown-menu"
+                  ref={caseStudiesMenuRef}
+                  className={`navbar-dropdown-menu ${caseStudiesOpen ? 'visible' : ''}`}
+                  role="region"
+                  aria-label="Case Studies menu"
+                >
+                  <ul
+                    className="navbar-dropdown-subgroup"
+                    role="group"
+                    aria-label="Case studies"
+                  >
+                    {CASE_STUDY_ITEMS.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className={`navbar-dropdown-link navbar-dropdown-sublink clickable ${
+                            pathname === item.href ? 'active' : ''
+                          }`}
+                          onClick={() => setCaseStudiesOpen(false)}
                         >
                           <span className="dropdown-link-title">{item.title}</span>
                           <span className="dropdown-link-desc">{item.desc}</span>
@@ -444,6 +605,79 @@ export default function Header() {
                   aria-label="Individual services"
                 >
                   {SERVICE_ITEMS.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={`mobile-sublink clickable ${
+                          pathname === item.href ? 'active' : ''
+                        }`}
+                        onClick={closeMenu}
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Mobile Case Studies Accordion */}
+            <div className="mobile-services-group">
+              <div
+                className={`mobile-services-row ${
+                  isCaseStudiesActive ? 'active' : ''
+                }`}
+              >
+                <button
+                  type="button"
+                  className={`mobile-services-link clickable text-left bg-transparent border-0 ${
+                    isCaseStudiesActive ? 'active' : ''
+                  }`}
+                  onClick={() => setMobileCaseStudiesOpen((prev) => !prev)}
+                  aria-expanded={mobileCaseStudiesOpen}
+                  aria-controls="mobile-casestudies-dropdown"
+                >
+                  <span>Case Studies</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`mobile-services-arrow-btn clickable ${
+                    isCaseStudiesActive ? 'active' : ''
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setMobileCaseStudiesOpen((prev) => !prev);
+                  }}
+                  aria-label="Toggle case studies menu"
+                  aria-expanded={mobileCaseStudiesOpen}
+                  aria-controls="mobile-casestudies-dropdown"
+                >
+                  <svg
+                    className={`mobile-chevron ${mobileCaseStudiesOpen ? 'rotated' : ''}`}
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 1L5 5L9 1"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              {mobileCaseStudiesOpen && (
+                <ul
+                  id="mobile-casestudies-dropdown"
+                  className="mobile-sublinks mobile-services-subgroup"
+                  aria-label="Case studies"
+                >
+                  {CASE_STUDY_ITEMS.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}

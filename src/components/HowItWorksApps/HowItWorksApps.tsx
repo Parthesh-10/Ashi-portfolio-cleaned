@@ -1,9 +1,24 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { Instrument_Serif } from 'next/font/google';
 import type { CSSPropertiesWithVars } from '@/types/css';
+import HowItWorksMobileCarousel from './HowItWorksMobileCarousel';
+
+function subscribeMobile(callback: () => void) {
+  const mq = window.matchMedia('(max-width: 767px)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+
+function getMobileServerSnapshot() {
+  return false;
+}
 
 const instrumentSerif = Instrument_Serif({
   weight: '400',
@@ -120,6 +135,11 @@ export default function HowItWorksApps() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDesktop, setIsDesktop] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const isMobile = useSyncExternalStore(
+    subscribeMobile,
+    getMobileSnapshot,
+    getMobileServerSnapshot
+  );
 
   // Check reduced motion preference
   useEffect(() => {
@@ -289,7 +309,7 @@ export default function HowItWorksApps() {
           </div>
 
           <div className="hiw-row lg:mt-6 2xl:mt-12">
-            <div className="hiw-stepper-col">
+            <div className="hiw-stepper-col max-md:order-2">
               <div className="hiw-timeline-line-track z-0" aria-hidden="true">
                 <div className="hiw-timeline-line-base" />
                 <div className="hiw-timeline-line-fill" />
@@ -376,43 +396,47 @@ export default function HowItWorksApps() {
               </ol>
             </div>
 
-            <div className="hiw-laptop-col is-revealed">
-              <div className="hiw-laptop-sticky">
-                <div className="relative w-full">
-                  <Image
-                    src="/images/how-it-works-laptop.png"
-                    alt="Silver laptop mockup displaying the active process step"
-                    width={888}
-                    height={626}
-                    priority={false}
-                    className="hiw-laptop-img"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 46vw, 40vw"
-                  />
-                  <div className="absolute left-[16.8%] top-[17.61%] w-[64.84%] h-[57.98%] overflow-hidden rounded-[4px] pointer-events-none">
-                    {STEP_SCREEN_IMAGES.map((screenImg, idx) => {
-                      const isActive = idx === activeIndex;
-                      const shouldEagerLoad = idx === activeIndex || idx === activeIndex + 1;
-                      return (
-                        <Image
-                          key={screenImg.src}
-                          src={screenImg.src}
-                          alt={screenImg.alt}
-                          fill
-                          quality={85}
-                          loading={shouldEagerLoad ? 'eager' : 'lazy'}
-                          sizes="(min-width: 1024px) 45vw, 90vw"
-                          aria-hidden={!isActive}
-                          className={`object-contain object-top transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                            isActive
-                              ? 'opacity-100 scale-100'
-                              : 'opacity-0 scale-[1.02]'
-                          }`}
-                        />
-                      );
-                    })}
+            <div className="hiw-laptop-col is-revealed max-md:order-1">
+              {isMobile ? (
+                <HowItWorksMobileCarousel images={STEP_SCREEN_IMAGES} />
+              ) : (
+                <div className="hiw-laptop-sticky">
+                  <div className="relative w-full">
+                    <Image
+                      src="/images/how-it-works-laptop.png"
+                      alt="Silver laptop mockup displaying the active process step"
+                      width={888}
+                      height={626}
+                      priority={false}
+                      className="hiw-laptop-img"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 46vw, 40vw"
+                    />
+                    <div className="absolute left-[16.8%] top-[17.61%] w-[64.84%] h-[57.98%] overflow-hidden rounded-[4px] pointer-events-none">
+                      {STEP_SCREEN_IMAGES.map((screenImg, idx) => {
+                        const isActive = idx === activeIndex;
+                        const shouldEagerLoad = idx === activeIndex || idx === activeIndex + 1;
+                        return (
+                          <Image
+                            key={screenImg.src}
+                            src={screenImg.src}
+                            alt={screenImg.alt}
+                            fill
+                            quality={85}
+                            loading={shouldEagerLoad ? 'eager' : 'lazy'}
+                            sizes="(min-width: 1024px) 45vw, 90vw"
+                            aria-hidden={!isActive}
+                            className={`object-contain object-top transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                              isActive
+                                ? 'opacity-100 scale-100'
+                                : 'opacity-0 scale-[1.02]'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

@@ -30,7 +30,7 @@ export default function ProblemSection() {
   return (
     <section className="problem-section container">
       <div className="problem-header">
-        <h2 className="problem-heading">But I have a problem.</h2>
+        <h2 className="problem-heading max-md:!text-center">But I have a problem.</h2>
         <p className="problem-description">
           I see an ordinary object and immediately wonder if I could make it myself,
           paint it, photograph it, or somehow make it more complicated than necessary.

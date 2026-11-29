@@ -207,7 +207,7 @@ export default function HandCarouselSection() {
   return (
     <section className="handcarousel-section container overflow-x-clip">
       <div className="handcarousel-header">
-        <h2 className="handcarousel-heading">What got out of my hand?</h2>
+        <h2 className="handcarousel-heading max-md:!text-center">What got out of my hand?</h2>
         <p className="handcarousel-paragraph">
           The thing about having too many ideas is that, eventually, they leave your head and become actual things. Not always perfect things, but things that teach you something, take you somewhere, or occasionally make a difference to someone else. Here are a few that got out of hand in the best possible way.
         </p>

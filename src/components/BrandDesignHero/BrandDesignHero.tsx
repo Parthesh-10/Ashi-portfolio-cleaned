@@ -311,6 +311,43 @@ function ArrowUpRightIcon() {
   );
 }
 
+interface MobileWidgetGeometry {
+  left: number;
+  top: number;
+  width: number;
+  aspect: number;
+  desktopWidth: number;
+  order: number;
+  mfx: number;
+  mfy: number;
+}
+
+const MOBILE_PHONE_ANCHOR_X = 58;
+const MOBILE_PHONE_ANCHOR_Y = 82;
+const MOBILE_ENTER_BASE_MS = 300;
+const MOBILE_ENTER_STAGGER_MS = 140;
+
+function mobileSlotVars(g: MobileWidgetGeometry): CSSPropertiesWithVars {
+  const height = g.width / g.aspect;
+  const cx = g.left + g.width / 2;
+  const cy = g.top + height / 2;
+  const fromX = MOBILE_PHONE_ANCHOR_X - cx;
+  const fromY = MOBILE_PHONE_ANCHOR_Y - cy;
+  const scaleRatio = g.width / g.desktopWidth;
+  const delayMs = MOBILE_ENTER_BASE_MS + g.order * MOBILE_ENTER_STAGGER_MS;
+  return {
+    '--ml': `calc(${g.left} * var(--u))`,
+    '--mt': `calc(${g.top} * var(--u))`,
+    '--mw': `calc(${g.width} * var(--u))`,
+    '--hu': `calc(var(--u) * ${scaleRatio.toFixed(4)})`,
+    '--from-x': `calc(${fromX.toFixed(2)} * var(--u))`,
+    '--from-y': `calc(${fromY.toFixed(2)} * var(--u))`,
+    '--enter-delay-mobile': `${delayMs}ms`,
+    '--mfx': String(g.mfx),
+    '--mfy': String(g.mfy),
+  };
+}
+
 export interface BrandDesignHeroProps {
   bgSrc?: string;
   mobileBgSrc?: string;
@@ -468,7 +505,7 @@ export default function BrandDesignHero({
             fetchPriority="high"
             loading="eager"
             onLoad={handleImageLoad}
-            className="brand-hero-bg-img absolute inset-0 h-full w-full object-cover max-md:!object-[62%_82%] md:object-center"
+            className="brand-hero-bg-img absolute inset-0 h-full w-full object-cover max-md:!object-[58%_54%] md:object-center"
           />
         </picture>
         <div
@@ -478,11 +515,11 @@ export default function BrandDesignHero({
       </div>
 
       <div
-        className="brand-hero-widgets-layer max-md:!top-[calc(var(--navbar-h,72px)+135px)] max-md:!bottom-[220px] max-md:!left-6 max-md:!right-6 max-md:!w-auto max-md:!h-auto"
+        className="brand-hero-widgets-layer"
         aria-hidden="true"
       >
         <div
-          className="bdh-widget-slot bdh-slot-sales max-md:!left-auto max-md:!right-[2%] max-md:!top-[56%] max-md:!w-[122px] max-md:scale-[0.9] max-md:origin-top-right max-md:z-10"
+          className="bdh-widget-slot bdh-slot-sales"
           style={slotStyle({
             '--l': '44.0%',
             '--t': '36.4%',
@@ -492,6 +529,7 @@ export default function BrandDesignHero({
             '--fx': '-0.7cqw',
             '--fy': '-0.6cqw',
             '--dur': '5.4s',
+            ...mobileSlotVars({ left: 46, top: 50.5, width: 22, aspect: 1, desktopWidth: 9.8, order: 0, mfx: -0.5, mfy: -0.45 }),
           })}
         >
           <div className="bdh-widget-entrance">
@@ -511,7 +549,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-phone max-md:!left-[6%] max-md:!top-[62%] max-md:!w-[46px] max-md:z-20"
+          className="bdh-widget-slot bdh-slot-phone"
           style={slotStyle({
             '--l': '55.7%',
             '--t': '44.8%',
@@ -521,6 +559,7 @@ export default function BrandDesignHero({
             '--fx': '0.6cqw',
             '--fy': '-0.7cqw',
             '--dur': '4.6s',
+            ...mobileSlotVars({ left: 72, top: 53, width: 13, aspect: 1, desktopWidth: 5.1, order: 1, mfx: 0.45, mfy: -0.5 }),
           })}
         >
           <div className="bdh-widget-entrance">
@@ -641,7 +680,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-rohan max-md:!left-[4%] max-md:!top-[43%] max-md:!w-[235px] max-md:scale-[0.92] max-md:origin-top-left max-md:z-20"
+          className="bdh-widget-slot bdh-slot-rohan"
           style={slotStyle({
             '--l': '11.3%',
             '--t': '26.0%',
@@ -651,6 +690,7 @@ export default function BrandDesignHero({
             '--fx': '-0.5cqw',
             '--fy': '-0.6cqw',
             '--dur': '5.8s',
+            ...mobileSlotVars({ left: 14, top: 30, width: 80, aspect: 4.3, desktopWidth: 26.2, order: 2, mfx: -0.4, mfy: -0.45 }),
           })}
         >
           <div className="bdh-widget-entrance">
@@ -695,7 +735,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-priya max-md:!left-auto max-md:!right-[2%] max-md:!top-[22%] max-md:!w-[185px] max-md:scale-[0.9] max-md:origin-top-right max-md:z-10"
+          className="bdh-widget-slot bdh-slot-priya"
           style={slotStyle({
             '--l': '24.7%',
             '--t': '15.4%',
@@ -705,6 +745,7 @@ export default function BrandDesignHero({
             '--fx': '-0.7cqw',
             '--fy': '0.5cqw',
             '--dur': '6.0s',
+            ...mobileSlotVars({ left: 37, top: 4, width: 57, aspect: 4.7, desktopWidth: 18.3, order: 3, mfx: -0.5, mfy: 0.4 }),
           })}
         >
           <div className="bdh-widget-entrance">
@@ -727,7 +768,7 @@ export default function BrandDesignHero({
         </div>
 
         <div
-          className="bdh-widget-slot bdh-slot-instagram max-md:!left-[4%] max-md:!top-[16%] max-md:!w-[125px] max-md:scale-[0.88] max-md:origin-top-left max-md:z-10"
+          className="bdh-widget-slot bdh-slot-instagram"
           style={slotStyle({
             '--l': '12.2%',
             '--t': '3.1%',
@@ -737,6 +778,7 @@ export default function BrandDesignHero({
             '--fx': '0.6cqw',
             '--fy': '-0.7cqw',
             '--dur': '5.2s',
+            ...mobileSlotVars({ left: 6, top: 0, width: 28, aspect: 1, desktopWidth: 10.5, order: 4, mfx: 0.45, mfy: -0.5 }),
           })}
         >
           <div className="bdh-widget-entrance">

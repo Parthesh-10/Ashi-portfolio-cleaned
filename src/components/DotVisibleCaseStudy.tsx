@@ -471,7 +471,11 @@ export default function DotVisibleCaseStudy() {
       </PageContainer>
 
       {/* 2. SECTION NAV PILL */}
-      <PageContainer as="nav" aria-label="Case study sections" className="box-border py-4">
+      <PageContainer
+        as="nav"
+        aria-label="Case study sections"
+        className="sticky top-[calc(var(--navbar-h,66px)-8px)] md:top-[calc(var(--navbar-h,66px)-2px)] lg:top-[calc(var(--navbar-h,66px)+8px)] z-40 box-border py-4"
+      >
         <Reveal delay={200}>
           <ul className="box-border m-0 flex list-none items-center justify-between gap-4 overflow-x-auto whitespace-nowrap rounded-full border border-[#E6D9C5] bg-white px-4 py-2.5 md:px-6 md:py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {SECTION_NAV_ITEMS.map((item) => (
@@ -495,7 +499,7 @@ export default function DotVisibleCaseStudy() {
       <PageContainer
         as="section"
         id="context"
-        className="box-border scroll-mt-24 py-12 md:py-16"
+        className="box-border scroll-mt-36 lg:scroll-mt-40 py-12 md:py-16"
       >
         <Reveal delay={0}>
           <div className="flex items-center gap-2">
@@ -563,7 +567,7 @@ export default function DotVisibleCaseStudy() {
       {/* 4. SECTION 02: OUTCOME */}
       <section
         id="outcome"
-        className="scroll-mt-24 bg-[#07060B] py-14 md:py-20 text-white"
+        className="scroll-mt-36 lg:scroll-mt-40 bg-[#07060B] py-14 md:py-20 text-white"
       >
         <PageContainer className="box-border">
           <Reveal delay={0}>
@@ -616,7 +620,7 @@ export default function DotVisibleCaseStudy() {
       <PageContainer
         as="section"
         id="key-stages"
-        className="box-border scroll-mt-24 border-t border-[#E6D9C5]/70 py-12 md:py-16"
+        className="box-border scroll-mt-36 lg:scroll-mt-40 border-t border-[#E6D9C5]/70 py-12 md:py-16"
       >
         <Reveal delay={0}>
           <div className="flex items-center gap-2">
@@ -814,7 +818,7 @@ export default function DotVisibleCaseStudy() {
       <PageContainer
         as="section"
         id="final-design"
-        className="box-border scroll-mt-24 border-t border-[#E6D9C5]/70 py-12 md:py-16"
+        className="box-border scroll-mt-36 lg:scroll-mt-40 border-t border-[#E6D9C5]/70 py-12 md:py-16"
       >
         <Reveal delay={0}>
           <div className="flex items-center gap-2">
@@ -887,7 +891,7 @@ export default function DotVisibleCaseStudy() {
       {/* 7. SECTION 05: IMPACT */}
       <section
         id="impact"
-        className="scroll-mt-24 bg-[#07060B] py-14 md:py-20 text-white"
+        className="scroll-mt-36 lg:scroll-mt-40 bg-[#07060B] py-14 md:py-20 text-white"
       >
         <PageContainer className="box-border">
           <Reveal delay={0}>
@@ -950,7 +954,7 @@ export default function DotVisibleCaseStudy() {
       <PageContainer
         as="section"
         id="learnings"
-        className="box-border scroll-mt-24 py-14 md:py-20"
+        className="box-border scroll-mt-36 lg:scroll-mt-40 py-14 md:py-20"
       >
         <Reveal delay={0}>
           <div className="flex items-center gap-2">
@@ -1027,7 +1031,7 @@ export default function DotVisibleCaseStudy() {
       <PageContainer
         as="section"
         id="contact"
-        className="box-border scroll-mt-24 pb-16 pt-4 md:pb-24"
+        className="box-border scroll-mt-36 lg:scroll-mt-40 pb-16 pt-4 md:pb-24"
       >
         <Reveal delay={0}>
           <div className="relative box-border overflow-hidden rounded-3xl bg-[#2E1259] px-8 py-12 text-white md:px-12 md:py-16">

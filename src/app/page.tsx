@@ -2,7 +2,9 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import LogoSlider from '@/components/LogoSlider';
+import WorkFan from '@/components/WorkFan/WorkFan';
 import Category from '@/components/Category';
 import WhatIfSection from '@/components/WhatIfSection/WhatIfSection';
 import Slider from '@/components/Slider';
@@ -14,6 +16,7 @@ import resultsData from '@/constant/resultsData';
 import HeroIntro from '@/components/HeroIntro/HeroIntro';
 import HeroBanner from '@/components/HeroBanner/HeroBanner';
 import PageContainer from '@/components/PageContainer';
+import Reveal from '@/components/Reveal';
 
 export default function Home() {
   // Ported from public/js/index.js: animate .borderAnimate underline when fully in view
@@ -117,12 +120,37 @@ export default function Home() {
       <div className="box-border w-full px-6 md:px-10">
         <LogoSlider />
       </div>
+      <WorkFan />
       <PageContainer className="container">
         <Category categoryDesc={categoryDesc} />
       </PageContainer>
       <EmployeeSection />
       <ResultsSection resultsData={resultsData} />
       <WhatIfSection />
+      <PageContainer
+        as="section"
+        aria-label="Impact that speaks for itself"
+        className="py-10 md:py-16 lg:pt-0 lg:pb-16"
+      >
+        <Reveal>
+          <div className="mx-auto flex w-full max-w-[1140px] flex-col items-center text-center">
+            <div className="pointer-events-none relative z-0 w-full lg:-mt-[clamp(2.5rem,4.35vw,4.5rem)]">
+              <Image
+                src="/images/impact-speaks.jpg"
+                alt="IMPACT displayed across mobile, laptop, print, billboard, signage, packaging, and book mockups"
+                width={1024}
+                height={438}
+                quality={85}
+                sizes="(min-width: 1280px) 1140px, 92vw"
+                className="block h-auto w-full object-contain"
+              />
+            </div>
+            <h2 className="relative z-10 -mt-1 mb-0 font-[family-name:var(--font-outfit),sans-serif] text-[clamp(1.75rem,3.4vw,3.125rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#313944]">
+              that speaks for itself.
+            </h2>
+          </div>
+        </Reveal>
+      </PageContainer>
       <PageContainer className="container4 container">
         <div className="banner">
           <div className="bannerText">

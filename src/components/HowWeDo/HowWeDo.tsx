@@ -338,11 +338,11 @@ export default function HowWeDo() {
                             e.stopPropagation();
                           }}
                         >
-                          <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                          <svg width="26" height="26" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                             <path
-                              d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                              d="M1.75 10.25L10.25 1.75M10.25 1.75H3.75M10.25 1.75V8.25"
                               stroke="#173E5A"
-                              strokeWidth="1.8"
+                              strokeWidth="1.9"
                               strokeLinecap="round"
                               strokeLinejoin="round"
                             />

@@ -41,7 +41,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-8 md:bottom-8 z-50 box-border flex size-14 items-center justify-center rounded-full border-0 bg-[#25D366] text-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50 motion-reduce:opacity-100 motion-reduce:scale-100 motion-reduce:transition-none ${motionClasses}`}
+      className={`fixed right-4 bottom-[max(26px,env(safe-area-inset-bottom))] md:right-8 md:bottom-[42px] z-50 box-border flex size-14 items-center justify-center rounded-full border-0 bg-[#25D366] text-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50 motion-reduce:opacity-100 motion-reduce:scale-100 motion-reduce:transition-none ${motionClasses}`}
     >
       <svg
         viewBox="0 0 32 32"

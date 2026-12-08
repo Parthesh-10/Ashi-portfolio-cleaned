@@ -119,7 +119,7 @@ export default function PrivacyPolicy() {
     </ul>
     <h4>
       Send such requests to
-      <span style={{}}> contact@aashidesignz.com </span>
+      <span style={{}}> hello.aashidesignz@gmail.com </span>
     </h4>
     <h3>Children’s Privacy</h3>
     <h4>
@@ -146,7 +146,7 @@ export default function PrivacyPolicy() {
     <h4>
       If you wish to feature my work or request permission, you must contact me
       first at
-      <span style={{}}> contact@aashidesignz.com.</span>
+      <span style={{}}> hello.aashidesignz@gmail.com.</span>
     </h4>
   </div>
   <div className="container">
@@ -247,7 +247,7 @@ export default function PrivacyPolicy() {
 
 <ul>
     <li>
-        <span style={{}}>Email:</span>contact@aashidesignz.com
+        <span style={{}}>Email:</span>hello.aashidesignz@gmail.com
     </li>
         <li>
         <span style={{}}>Instagram:</span> @aashi.designz

@@ -224,18 +224,86 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         typeof submittedAt === 'string' && submittedAt ? submittedAt : new Date().toISOString(),
     };
 
-    // Forward to Webhook if configured
-    const webhookUrl = process.env.LEAD_WEBHOOK_URL;
-    if (webhookUrl && webhookUrl.trim() !== '') {
-      try {
-        await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sanitizedData),
+    // Forward to Google Sheet Webhook
+    const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+    const secret = process.env.GOOGLE_SHEET_SECRET;
+
+    if (!webhookUrl || !secret) {
+      console.error('[/api/lead] Missing Google Sheet env vars', {
+        hasWebhookUrl: Boolean(webhookUrl),
+        hasSecret: Boolean(secret),
+      });
+      return NextResponse.json(
+        { ok: false, error: 'Could not save your answers.' },
+        { status: 502 }
+      );
+    }
+
+    const fields: Record<string, string> = {
+      'Finish line': sanitizedData.finishLine,
+      Channel: sanitizedData.channel,
+      'Who decides': sanitizedData.decisionMaker,
+      Budget: sanitizedData.budget,
+      Plan: sanitizedData.plan,
+      'Business name': sanitizedData.businessName,
+      Phone: sanitizedData.phone,
+      WhatsApp: sanitizedData.whatsappOptIn ? 'Yes' : 'No',
+      Source: '/services find your fit',
+    };
+
+    try {
+      const googleRes = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ secret, fields }),
+        redirect: 'follow',
+        cache: 'no-store',
+      });
+
+      const rawText = await googleRes.text();
+      const bodyPreview = rawText.slice(0, 200);
+
+      if (!googleRes.ok) {
+        console.error('[/api/lead] Google webhook non-OK status', {
+          status: googleRes.status,
+          bodyPreview,
         });
-      } catch (webhookErr) {
-        console.error('[Lead Webhook Exception]:', webhookErr);
+        return NextResponse.json(
+          { ok: false, error: 'Could not save your answers.' },
+          { status: 502 }
+        );
       }
+
+      let googleJson: { ok?: unknown } | null = null;
+      try {
+        googleJson = JSON.parse(rawText) as { ok?: unknown } | null;
+      } catch {
+        console.error('[/api/lead] Failed to parse Google response', {
+          status: googleRes.status,
+          bodyPreview,
+        });
+        return NextResponse.json(
+          { ok: false, error: 'Could not save your answers.' },
+          { status: 502 }
+        );
+      }
+
+      if (googleJson?.ok !== true) {
+        console.error('[/api/lead] Google response ok !== true', {
+          status: googleRes.status,
+          bodyPreview,
+        });
+        return NextResponse.json(
+          { ok: false, error: 'Could not save your answers.' },
+          { status: 502 }
+        );
+      }
+    } catch {
+      console.error('[/api/lead] Google webhook request failed');
+      return NextResponse.json(
+        { ok: false, error: 'Could not save your answers.' },
+        { status: 502 }
+      );
     }
 
     // Send email via nodemailer to site owner

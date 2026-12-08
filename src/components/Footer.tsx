@@ -74,7 +74,7 @@ export default function Footer() {
               <p>+91 7015705130</p>
             </li>
             <li>
-              <p>contact@aashidesignz.com</p>
+              <p>hello.aashidesignz@gmail.com</p>
             </li>
             <li>
               <p>Ambala city, Haryana, 134004, India</p>

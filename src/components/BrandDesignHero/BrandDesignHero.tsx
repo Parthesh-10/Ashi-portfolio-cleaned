@@ -476,7 +476,7 @@ export default function BrandDesignHero({
   return (
     <section
       ref={heroRef}
-      className={`brand-hero-section relative isolate overflow-hidden max-lg:!p-0 max-md:min-h-[100svh] ${isReady ? 'is-ready' : ''} ${isVisible ? 'is-visible' : 'is-offscreen'} ${className}`.trim()}
+      className={`brand-hero-section relative isolate box-border w-full overflow-hidden h-[100svh] min-h-[36rem] max-lg:!p-0 ${isReady ? 'is-ready' : ''} ${isVisible ? 'is-visible' : 'is-offscreen'} ${className}`.trim()}
       aria-label="Brand Design Services"
     >
       <noscript>
@@ -505,7 +505,7 @@ export default function BrandDesignHero({
             fetchPriority="high"
             loading="eager"
             onLoad={handleImageLoad}
-            className="brand-hero-bg-img absolute inset-0 h-full w-full object-cover max-md:!object-[58%_54%] md:object-center"
+            className="brand-hero-bg-img absolute inset-0 h-full w-full object-cover max-md:!object-[58%_54%] md:object-[60%_45%]"
           />
         </picture>
         <div
@@ -808,25 +808,28 @@ export default function BrandDesignHero({
         </div>
       </div>
 
-      <PageContainer className="brand-hero-text-container pointer-events-none absolute inset-0 z-20 h-full w-full max-lg:static max-lg:flex max-lg:min-h-[100svh] max-lg:flex-col max-lg:justify-between max-lg:pt-[calc(var(--navbar-h,72px)+20px)] max-lg:pb-12 max-md:!px-6 max-md:!pb-24 max-lg:pointer-events-auto">
-        <div className="relative h-full w-full max-lg:contents">
-          <h1 className="brand-hero-headline md:!right-0 md:!max-w-[32%] md:text-right max-md:!max-w-full max-md:!text-left max-md:!text-[clamp(1.75rem,8vw,2.5rem)] max-md:text-balance pointer-events-auto">
-            We&apos;ll make you want
-            <br />
-            to increase your
-            <br />
-            marketing budget!
-          </h1>
+      <PageContainer className="brand-hero-text-container pointer-events-none relative z-20 box-border flex h-full w-full flex-col justify-between px-[clamp(1.25rem,6.8vw,10rem)] pt-[max(7rem,6vw)] pb-[clamp(1.5rem,4.7vw,6rem)] max-md:pt-[calc(var(--navbar-h,72px)+20px)] max-md:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <h1 className="brand-hero-headline pointer-events-auto !static mt-0 mr-0 mb-0 md:ml-auto md:max-w-[max(16rem,34.6vw)] md:text-right max-md:!max-w-full max-md:!text-left !text-[clamp(1.75rem,min(3.33vw,7svh),5.5rem)] !leading-none !font-extrabold">
+          We&apos;ll make you want
+          <br />
+          to increase your
+          <br />
+          marketing budget!
+        </h1>
 
-          <p className="brand-hero-message md:!left-0 lg:!top-[58%] md:!max-w-[31%] max-md:!max-w-full max-md:!text-left pointer-events-auto">
+        <div className="pointer-events-auto flex flex-col items-start gap-[clamp(1rem,1.5vw,2rem)]">
+          <p className="brand-hero-message !static !m-0 md:max-w-[max(18rem,30.8vw)] max-md:!max-w-full !text-left !text-[clamp(1.15rem,min(1.67vw,3.4svh),3rem)] !leading-none !font-bold">
             Because when marketing starts bringing in results, you&apos;ll want to do more of it.
           </p>
 
-          <div className="brand-hero-buttons-row md:!left-0 pointer-events-auto">
-            <Link href="/contact" className="bdh-btn-see-how clickable max-md:min-h-[44px]">
+          <div className="brand-hero-buttons-row !static !m-0 flex flex-wrap items-center gap-[clamp(0.75rem,1.4vw,2rem)]">
+            <Link
+              href="/contact"
+              className="bdh-btn-see-how clickable !h-[clamp(2.75rem,3.5vw,4.2rem)] min-h-[44px] !px-[clamp(1.5rem,2.8vw,3.2rem)] !text-[clamp(1rem,min(1.67vw,3.2svh),2rem)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
               <video
                 ref={seeHowVideoRef}
-                className="bdh-btn-video"
+                className="bdh-btn-video motion-reduce:hidden"
                 autoPlay
                 loop
                 muted
@@ -836,11 +839,14 @@ export default function BrandDesignHero({
               >
                 <source src="/videos/comp.mp4" type="video/mp4" />
               </video>
-              <span className="bdh-btn-video-overlay" aria-hidden="true" />
+              <span className="bdh-btn-video-overlay motion-reduce:hidden" aria-hidden="true" />
               <span className="bdh-btn-border" aria-hidden="true" />
               <span className="bdh-btn-text">See how?</span>
             </Link>
-            <Link href="#services" className="bdh-btn-explore clickable max-md:min-h-[44px]">
+            <Link
+              href="#services"
+              className="bdh-btn-explore clickable !h-[clamp(2.75rem,3.5vw,4.2rem)] min-h-[44px] !px-[clamp(1.25rem,2vw,2.5rem)] !text-[clamp(1rem,min(1.67vw,3.2svh),2rem)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
               <span>Explore services</span>
             </Link>
           </div>

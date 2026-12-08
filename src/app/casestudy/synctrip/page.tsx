@@ -4,54 +4,90 @@ import Image from 'next/image';
 export default function SyncTrip() {
   return (
     <>
-      <div className="mainContainer container">
-  <div className="synctripImg">
-    <img src="/img/casestudy/synctrip.png" alt="synctrip" />
-  </div>
-  <div className="syncTripDesc">
-    <div>
-      <h1>Synctrip</h1>
-
-      <h3>
-        A travel platform designed to help solo and group travelers effortlessly
-        plan, organise and stay in sync throughout their journey.
-      </h3>
-
-      <ul>
-        <li>
-          <p>
-            <strong>Project Type:</strong> End-to-end product design + branding
-          </p>
-        </li>
-        <li>
-          <p>
-            <strong>Role:</strong>Sole UX/UI designer + brand identity designer
-            (with guidance through critique sessions)
-          </p>
-        </li>
-        <li>
-          <p><strong>Industry:</strong>Travel, Lifestyle, Digital Experience</p>
-        </li>
-        <li>
-          <p><strong>Tools:</strong>Figma, FigJam, Notion, Zoom</p>
-        </li>
-        <li>
-          <p><strong>Duration:</strong>Q4 2024</p>
-        </li>
-      </ul>
-      <a href="https://synctrip.in/">
-        <button className="caseStudyBtn contact clickable">
-          <h5>View hi-fi prototype</h5>
-          <div className="arrowDiv">
-            <img src="/img/icon/arrowBlack.svg" alt="" className="arrow" />
-            <img src="/img/icon/arrowBlack.svg" alt="" className="arrow2" />
+      <section className="box-border w-full bg-[#B6F1F6] pt-24 pb-12 md:pt-28 md:pb-20">
+        <div className="mainContainer container !bg-transparent !py-0">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-8 md:flex-row md:items-center md:gap-0">
+          <div className="pointer-events-none w-full shrink-0 md:-ml-9 md:w-[50%] md:max-w-[722px]">
+            <Image
+              src="/img/casestudy/synctrip-hero-phones.png"
+              alt="Two smartphones showing the Synctrips travel app screens"
+              width={722}
+              height={481}
+              quality={90}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              preload
+              className="h-auto w-full"
+            />
           </div>
-        </button>
-      </a>
-    </div>
-  </div>
-</div>
-<div className="casestudyFeature container">
+
+          <div className="relative z-10 flex w-full max-w-[638px] flex-col items-start gap-8 text-left text-[#003F5C] md:-ml-14">
+            <h1 className="m-0 font-[family-name:var(--font-outfit),sans-serif] text-[clamp(3.25rem,8.33vw,7.5rem)] font-bold leading-none tracking-[-0.02em] text-[#003F5C]">
+              Synctrips
+            </h1>
+
+            <p className="m-0 font-[family-name:var(--font-instrument-sans),sans-serif] text-[clamp(1rem,1.4vw,1.25rem)] font-normal leading-[1.2] text-[#003F5C]">
+              A travel platform designed to help solo and group travelers
+              effortlessly plan, organise and stay in sync throughout their
+              journey.
+            </p>
+
+            <dl className="m-0 flex flex-col gap-4 p-0 font-[family-name:var(--font-instrument-sans),sans-serif] text-[14px] leading-6 text-[#003F5C] md:text-[16px]">
+              <div className="m-0">
+                <dt className="inline font-medium">Project type:</dt>{' '}
+                <dd className="m-0 inline font-normal">
+                  End-to-end product design + branding
+                </dd>
+              </div>
+              <div className="m-0">
+                <dt className="inline font-medium">Role:</dt>{' '}
+                <dd className="m-0 inline font-normal">
+                  Sole UX/UI designer + brand identity designer (with guidance
+                  through critique sessions)
+                </dd>
+              </div>
+              <div className="m-0">
+                <dt className="inline font-medium">Industry:</dt>{' '}
+                <dd className="m-0 inline font-normal">
+                  Travel, Lifestyle, Digital Experience
+                </dd>
+              </div>
+              <div className="m-0">
+                <dt className="inline font-medium">Tools:</dt>{' '}
+                <dd className="m-0 inline font-normal">
+                  Figma, FigJam, Notion, Zoom
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href="https://synctrip.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group -mt-2 box-border inline-flex min-h-[44px] items-center justify-center gap-6 rounded-full border-0 bg-white pl-10 pr-6 font-[family-name:var(--font-instrument-sans),sans-serif] text-[13px] font-medium text-[#003F5C] no-underline shadow-[0_4px_14px_rgba(0,63,92,0.1)] transition-[transform,opacity] duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003F5C] md:min-h-[38px] md:w-[211px] motion-reduce:transition-none"
+            >
+              <span>View live website</span>
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              >
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        </div>
+      </section>
+      <div className="casestudyFeature container">
   <a href="#discover">
     <div>
       <h1>DISCOVER</h1>

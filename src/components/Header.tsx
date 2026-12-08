@@ -53,6 +53,11 @@ const CASE_STUDY_ITEMS: readonly ServiceItem[] = [
     desc: 'Product design & branding',
     href: '/casestudy/synctrip',
   },
+  {
+    title: 'Designer to God',
+    desc: 'Speculative UX case study',
+    href: '/casestudy/designer-to-god',
+  },
 ] as const;
 
 export default function Header() {
@@ -301,6 +306,7 @@ export default function Header() {
         role="banner"
       >
         <div className="navbar-pill">
+          <span className="navbar-pill-bg" aria-hidden="true" />
           {/* Brand Logo (Left) */}
           <Link
             href="/"

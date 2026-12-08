@@ -1,13 +1,49 @@
-import Link from 'next/link';
+'use client';
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import ContactPopupTimer from '@/components/ContactPopupTimer';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
-export default async function Contact(props: {
-  searchParams: Promise<{ success?: string; error?: string }>;
-}) {
-  const searchParams = await props.searchParams;
-  const success = searchParams?.success;
-  const error = searchParams?.error;
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
+
+export default function Contact() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === 'submitting') return;
+
+    setStatus('submitting');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message, website }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        ok?: unknown;
+      } | null;
+
+      if (res.ok && data?.ok === true) {
+        setName('');
+        setEmail('');
+        setMessage('');
+        setWebsite('');
+        setStatus('success');
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
+  };
 
   return (
     <>
@@ -30,51 +66,103 @@ export default async function Contact(props: {
             <form
               id="contactForm"
               className="form"
-              action="/api/contact"
-              method="POST"
+              onSubmit={handleSubmit}
             >
-              <h3>Name</h3>
-              <input className="name clickable" type="text" required name="name" />
+              <h3>
+                <label htmlFor="contact-name">Name</label>
+              </h3>
+              <input
+                id="contact-name"
+                className="name clickable"
+                type="text"
+                name="name"
+                required
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
 
-              <h3>Email</h3>
-              <input className="email clickable" type="email" required name="email" />
-              <h3>Message</h3>
+              <h3>
+                <label htmlFor="contact-email">Email</label>
+              </h3>
+              <input
+                id="contact-email"
+                className="email clickable"
+                type="email"
+                name="email"
+                required
+                maxLength={200}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+
+              <h3>
+                <label htmlFor="contact-message">Message</label>
+              </h3>
               <textarea
+                id="contact-message"
                 className="message clickable"
                 name="message"
-                id=""
+                required
+                maxLength={3000}
                 rows={3}
                 cols={20}
-              ></textarea>
-              <button className="formSubmit clickable">submit</button>
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                className="sr-only"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
+              <button
+                type="submit"
+                className="formSubmit clickable"
+                disabled={status === 'submitting'}
+              >
+                {status === 'submitting' ? 'Sending...' : 'submit'}
+              </button>
+
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-2 min-h-[2.25rem] text-sm leading-snug text-[#313944]"
+              >
+                {status === 'success' && (
+                  <span>
+                    Thanks! Your message has been sent. I&apos;ll get back to
+                    you soon.
+                  </span>
+                )}
+                {status === 'error' && (
+                  <span>
+                    Something went wrong. Please try again or email
+                    contact@aashidesignz.com.
+                  </span>
+                )}
+              </div>
             </form>
             <p>
               You can also reach me directly at{' '}
-              <a href="mailto:contact@aashidesignz.com">
-                contact@aashidesignz.com
+              <a href="mailto:hello.aashidesignz@gmail.com">
+                hello.aashidesignz@gmail.com
               </a>
             </p>
           </div>
         </div>
       </div>
-      
-      {success && (
-        <div className="popup" id="popup">
-          <img src="/img/icon/confetti.png" alt="" />
-          <h3>All set!</h3>
-          <p>{success}</p>
-        </div>
-      )}
-      
-      {error && (
-        <div className="popup" id="popup">
-          <p>{error}</p>
-        </div>
-      )}
-      
+
       <div className="spinner">
         <div className="spinnerInner"></div>
       </div>
+      <WhatsAppButton />
     </>
   );
 }

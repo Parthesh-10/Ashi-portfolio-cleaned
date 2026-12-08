@@ -1,53 +1,138 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { isSmtpReady, smtpStartup } from '@/service/nodemailerStartup';
-import { sendAdminMail, sendUserMail } from '@/service/mailFormat';
+interface ContactPayload {
+  name?: unknown;
+  email?: unknown;
+  message?: unknown;
+  website?: unknown;
+}
 
-// Initialize SMTP
-smtpStartup();
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function POST(request: NextRequest): Promise<NextResponse> {
+export async function POST(request: Request): Promise<Response> {
+  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  const secret = process.env.GOOGLE_SHEET_SECRET;
+  const envStatus = {
+    hasWebhookUrl: Boolean(webhookUrl),
+    hasSecret: Boolean(secret),
+  };
+
   try {
-    const formData = await request.formData();
-    const nameEntry = formData.get('name');
-    const emailEntry = formData.get('email');
-    const messageEntry = formData.get('message');
-
-    const name = typeof nameEntry === 'string' ? nameEntry : '';
-    const email = typeof emailEntry === 'string' ? emailEntry : '';
-    const message = typeof messageEntry === 'string' ? messageEntry : '';
-
-    if (!name || !email || !message) {
-      return NextResponse.redirect(
-        new URL('/contact?error=Invalid Input', request.url),
-        303
+    let body: ContactPayload;
+    try {
+      body = (await request.json()) as ContactPayload;
+    } catch {
+      return Response.json(
+        { ok: false, error: 'Invalid request body' },
+        { status: 400 }
       );
     }
 
-    if (!isSmtpReady()) {
-      return NextResponse.redirect(
-        new URL(
-          '/contact?error=We couldn’t send your message right now. Please try again later.',
-          request.url
-        ),
-        303
+    const website =
+      typeof body.website === 'string' ? body.website.trim() : '';
+    if (website.length > 0) {
+      return Response.json({ ok: true });
+    }
+
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    const message =
+      typeof body.message === 'string' ? body.message.trim() : '';
+
+    if (name.length < 1 || name.length > 100) {
+      return Response.json(
+        { ok: false, error: 'Name must be between 1 and 100 characters' },
+        { status: 400 }
       );
     }
 
-    await sendAdminMail({ name, email, message });
-    await sendUserMail({ name, email });
+    if (
+      email.length < 1 ||
+      email.length > 200 ||
+      !EMAIL_REGEX.test(email)
+    ) {
+      return Response.json(
+        { ok: false, error: 'Please provide a valid email address' },
+        { status: 400 }
+      );
+    }
 
-    return NextResponse.redirect(
-      new URL('/contact?success=Message Sent Successfully', request.url),
-      303
-    );
-  } catch (error) {
-    console.error('contact form sending error', error);
-    return NextResponse.redirect(
-      new URL(
-        '/contact?error=Something Went Wrong. Please try again later',
-        request.url
-      ),
-      303
+    if (message.length < 1 || message.length > 3000) {
+      return Response.json(
+        { ok: false, error: 'Message must be between 1 and 3000 characters' },
+        { status: 400 }
+      );
+    }
+
+    if (!webhookUrl || !secret) {
+      console.error('[/api/contact] Missing env vars', envStatus);
+      return Response.json(
+        { ok: false, error: 'Could not save your message' },
+        { status: 502 }
+      );
+    }
+
+    const googleRes = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ secret, name, email, message }),
+      redirect: 'follow',
+      cache: 'no-store',
+    });
+
+    const contentType = googleRes.headers.get('content-type') ?? 'unknown';
+    const rawText = await googleRes.text();
+    const bodyPreview = rawText.slice(0, 200);
+
+    if (!googleRes.ok) {
+      console.error('[/api/contact] Google webhook non-OK status', {
+        ...envStatus,
+        status: googleRes.status,
+        contentType,
+        bodyPreview,
+      });
+      return Response.json(
+        { ok: false, error: 'Could not save your message' },
+        { status: 502 }
+      );
+    }
+
+    let googleJson: { ok?: unknown } | null = null;
+    try {
+      googleJson = JSON.parse(rawText) as { ok?: unknown } | null;
+    } catch {
+      console.error('[/api/contact] Failed to parse Google response as JSON', {
+        ...envStatus,
+        status: googleRes.status,
+        contentType,
+        bodyPreview,
+      });
+      return Response.json(
+        { ok: false, error: 'Could not save your message' },
+        { status: 502 }
+      );
+    }
+
+    if (googleJson?.ok !== true) {
+      console.error('[/api/contact] Google response ok !== true', {
+        ...envStatus,
+        status: googleRes.status,
+        contentType,
+        bodyPreview,
+      });
+      return Response.json(
+        { ok: false, error: 'Could not save your message' },
+        { status: 502 }
+      );
+    }
+
+    return Response.json({ ok: true });
+  } catch (err) {
+    console.error('[/api/contact] Unexpected error', {
+      ...envStatus,
+      errorName: err instanceof Error ? err.name : 'UnknownError',
+    });
+    return Response.json(
+      { ok: false, error: 'Could not save your message' },
+      { status: 502 }
     );
   }
 }

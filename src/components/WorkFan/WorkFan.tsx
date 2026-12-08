@@ -142,24 +142,48 @@ export default function WorkFan() {
               '--wf-delay': `${delayMs}ms`,
             };
 
+            const cardClassName = `workfan-card absolute left-1/2 top-0 aspect-[0.72] overflow-hidden bg-[#E7DAF9] shadow-[0_10px_30px_rgba(51,57,67,0.14)] block ${
+              hideOnMobile ? 'hidden md:block' : ''
+            }`;
+
+            const cardImage = (
+              <Image
+                src={card.src}
+                alt={card.alt}
+                fill
+                quality={85}
+                sizes="(min-width: 1024px) 220px, 30vw"
+                draggable={false}
+                className="object-cover"
+              />
+            );
+
+            if (card.external) {
+              return (
+                <a
+                  key={card.id}
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={card.alt}
+                  style={cardVars}
+                  className={cardClassName}
+                >
+                  {cardImage}
+                </a>
+              );
+            }
+
             return (
-              <div
+              <Link
                 key={card.id}
+                href={card.href}
+                aria-label={card.alt}
                 style={cardVars}
-                className={`workfan-card absolute left-1/2 top-0 aspect-[0.72] overflow-hidden bg-[#E7DAF9] shadow-[0_10px_30px_rgba(51,57,67,0.14)] ${
-                  hideOnMobile ? 'hidden md:block' : ''
-                }`}
+                className={cardClassName}
               >
-                <Image
-                  src={card.src}
-                  alt={card.alt}
-                  fill
-                  quality={85}
-                  sizes="(min-width: 1024px) 220px, 30vw"
-                  draggable={false}
-                  className="object-cover"
-                />
-              </div>
+                {cardImage}
+              </Link>
             );
           })}
         </div>
